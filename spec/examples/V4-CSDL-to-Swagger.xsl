@@ -3,9 +3,11 @@
   xmlns:edm="http://docs.oasis-open.org/odata/ns/edm" xmlns:json="http://json.org/"
 >
   <!--
-    This style sheet transforms OData 4.0 XML CSDL documents into Swagger JSON.
+    This style sheet transforms OData 4.0 XML CSDL documents into Swagger JSON
 
     TODO:
+    - $expand, $select, $orderby per entity type used as base type of an entity set with array of enum values derived from property names
+    - $orderby: both asc (no suffix) and desc in enumeration
     - system query options for actions/functions/imports depending on "Collection("
     - security/authentication
     - primitive types in function/action return types
