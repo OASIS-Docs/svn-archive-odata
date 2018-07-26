@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #222 Thursday July 26, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='b976990a70efd8b00c28f1034722379b6003de063acf5f0ac68b0e2fe31c8776fb3363efac624e233dbe6bfcc1afcd081f05e2af60bc13629e0e27a823c7ff99' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #222 Thursday July 26, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-07-26 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46266">normative attendance sheet for this meeting (event_id=46266)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Agenda is approved unchanged as published</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+
+<h3 id="3.1">3.1 Minutes from July 19, 2018 TC meeting #219</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63488/odata-meeting-221_on-20180719-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63488/odata-meeting-221_on-20180719-minutes.html</a></p>
+<p>Minutes approved unchanged as published</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<h4 id="4.1.1">4.1.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2017-11-30</h4>
+<pre>
+1.IANA Header and Preference registration document questions
+https://www.oasis-open.org/apps/org/workgroup/odata/email/archives/201807/msg00017.html
+</pre>
+
+<p>Ralf: </p>
+<pre>
+1) Gating items ahead of registration requests to the lists?  
+I'm unsure whether there are any other gating items, but I see a lot of activity in the OData TC
+- Part3  at CS level -- needed? 
+Part 3 has been replaced by two documents in OData 4.01
+OData Common Schema Definition Language (CSDL) XML Representation Version 4.0.1
+OData Common Schema Definition Language (CSDL) JSON Representation Version 4.01
+Both of these documents are at CS01 
+Note:  The Part1: Protocol document references OData Vocabularies Version 4.0 and that vocabularies 
+document references OData Version 4.01. Part 3: Common Schema Definition Language (CSDL). 
+Latest version: http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part3-csdl.html which is not valid for OData 4.01.  
+I think this may be why Robin is asking about Part 3.
+</pre>
+<p>Ralf: Mark to open an issue to fix Vocabularies doc reference to non-existing OData V4.01 part 3</p>
+<p>Ralf:</p>
+<pre>
+3) HTML section URLs: headlines in the new documents are links to the stable anchors, using the pattern #sec_...
+4) Can we update the IANA registration later to point to the OASIS Specification once we've progressed it to OS? Mark to follow up
+5) Only register the prefered variant of preferences without odata. prefix
+</pre>
+<p>Mark: prefers that</p>
+<p>Mike: will go with that</p>
+<p>Ralf: prefers that</p>
+<p>Ralf: No objections, only register the non-prefixed variants</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-07-26</h4>
+<p>Ralf: moved to end of September, candidate topic for F2F</p>
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0038 Prepare proposal for REST Profile / OData Essentials  Mike Pizzo  2018-05-03</h4>
+<p>Ralf: Moved to August 08, 2018</p>
+
+<h2 id="5">5. GitHub Pages sites for three of our GitHub repositories:</h2>
+<pre>
+https://oasis-tcs.github.io/odata-json-schema/
+https://oasis-tcs.github.io/odata-vocabularies/
+https://oasis-tcs.github.io/odata-openapi/ 
+</pre>
+<p>Ralf: These Pages sites contain the same content as the GitHub repositories, just without the GitHub decoration. Currently one has to guess or know their URLs. We want to make them discoverable by linking to them from the repository start page, similar to:</p>
+<pre>
+https://github.com/oasis-open/csaf-documentation
+https://oasis-open.github.io/csaf-documentation/
+</pre>
+
+<p><b>Ralf</b>: I <b>move</b> to link from the Github repo start pages to the corresponding github.io Pages Sites. <b>Mike</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<p>Ralf: Volunteers for beautifying the Pages Sites, e.g. with an OData logo</p>
+<p>Ralf: Ted Jones will have a go on it!</p>
+
+
+<h2 id="6">6. Issues</h2>
+
+<h3 id="6.1">6.1 Data Aggregation: NEW or OPEN</h3>
+
+<h4 id="6.1.1">6.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1201" rel="noopener noreferrer" target="_blank">ODATA-1201</a> - Improve the syntax of aggregation exceptions with "from"</h4>
+<p>Ralf:</p>
+<pre>
+https://github.com/oasis-tcs/odata-abnf/pull/1
+</pre>
+<p><b>Gerald</b>: I <b>move</b> to resolve ODATA-1201 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1201 is OPEN</p>
+<p>Ralf: ODATA-1201 is RESOLVED as proposed</p>
+
+<h4 id="6.1.2">6.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-947" rel="noopener noreferrer" target="_blank">ODATA-947</a> - Transformation for computing ratios with aggregated values</h4>
+
+<p>Ralf: Hubert on 2018-06-21:</p>
+<pre>
+think about similar use cases
+ratio() is very useful
+combine this with hierarchies
+revenue contribution of offices to countries to continents
+ability to refer to the input set
+</pre>
+<p>Ralf: </p>
+<pre>
+GET ~/Sales?$apply=
+groupby((Customer),aggregate(Amount with sum as CustomerAmount)) 
+/ratio(CustomerAmount to CustomerAmount with sum as RevenueContribution)
+
+GET ~/Sales?$apply=
+groupby((Customer),aggregate(Amount with sum as CustomerAmount)) 
+/compute(CustomerAmount div aggregate(CustomerAmount with sum) as RevenueContribution)
+
+GET ~/Sales?$apply=
+groupby((Customer),compute(Amount div aggregate(Amount with sum) as RevenueContribution))
+</pre>
+
+<p>Ralf: The last one won't work</p>
+
+<p>Ralf: </p>
+<pre>
+GET ~/Sales?$apply=
+groupby((Customer),aggregate(Amount with sum as CustomerAmount)) 
+/compute(CustomerAmount div aggregate(CustomerAmount with sum) as RevenueContribution)
+
+GET ~/Sales?$apply=
+groupby((Customer),aggregate(Amount with sum as CustomerAmount)) 
+/keep-in-mind(aggregate(CustomerAmount with sum as Divisor)/compute(CustomerAmount div Divisor as RevenueContribution)
+</pre>
+
+<p>George: </p>
+<pre>
+1) how does this relate to SQL?
+2) how beneficial is this for clients?
+</pre>
+<p>Ralf: Second question (2): ratio is quite beneficial</p>
+<p>Ralf: How would this translate into Common Table Expressions in SQL?</p>
+<p>Gerald to provide SQL counterparts for evaluating these expressions</p>
+
+
+<h4 id="6.1.3">6.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-945" rel="noopener noreferrer" target="_blank">ODATA-945</a> - Correct examples 53 and 54</h4>
+<p>Ralf: Hubert: we have to explain more about the differences</p>
+<pre>
+
+Ralf:
+
+Plain paths with / work like compute: pull arguments from related entities, place result "at the top"
+Parentheses can be used to place the result within the related/nested structure
+Ralf: Slight difference:
+
+GET ~/Products?$apply=groupby((Name,Sales/Currency/Code),aggregate(Sales(Amount with sum as Total)))
+GET ~/Products?$apply=groupby((Name,Sales/Currency/Code),aggregate(Sales/Amount with sum as Total))
+
+Ralf: 3.1.1 Keyword as
+
+Aggregate expressions can define an alias using the as keyword, followed by a SimpleIdentifier (see [OData-CSDL, section 17.2]).
+
+The alias will introduce a dynamic property in the aggregated result set. The introduced dynamic property is added to the 
+type containing the original expression or custom aggregate. 
+The alias MUST NOT collide with names of declared properties, custom aggregates, or other aliases in that type.
+
+Ralf:
+
+Sales/Amount with sum as Total
+Sales(Amount with sum as Total)
+
+George: be more explicit in the definition and not define by example
+
+Ralf:
+
+First example: in top context we are interested in the Amount
+Second example: we are interested in the Sales, and within the Sales in the Amount
+Need to revise the specification text: section 3.1.1
+</pre>
+
+<p>Gerald to work on revised text for section 3.1.1</p>
+
+
+<h3 id="6.2">6.2 Vocabularies: Bug fixes</h3>
+
+<h4 id="6.2.1">6.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1192" rel="noopener noreferrer" target="_blank">ODATA-1192</a> - Capabilities vocabulary: invalid DefaultValue for KeyAsSegmentSupported</h4>
+
+<p>Ralf: ODATA-1192 is OPEN</p>
+<p>Ralf: Change default value from 'True' to 'true'.</p>
+<p><b>Mike</b>: I <b>move</b> to resolve ODATA-1192 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1192 is RESOLVED as proposed</p>
+
+
+<p>Ralf: </p>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/15
+
+Diffs
+-            "$DefaultValue": "True",
++            "$DefaultValue": true,
+
+Next diff
+-      &lt;Term Name="KeyAsSegmentSupported" Type="Core.Tag" DefaultValue="True" AppliesTo="EntityContainer">
++      &lt;Term Name="KeyAsSegmentSupported" Type="Core.Tag" DefaultValue="true" AppliesTo="EntityContainer">
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge this pull request. <b>Hubert</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<p><b>Ralf</b>: I <b>move</b> to CLOSE ODATA-1192 as applied. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1192 is CLOSED as applied</p>
+
+
+<h4 id="6.2.2">6.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1193" rel="noopener noreferrer" target="_blank">ODATA-1193</a> - Automated vocabulary checks indicate some potential issues</h4>
+
+<p>Ralf: </p>
+<pre>
+https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Aggregation.V1.xml:82 Property Warning: 
+  Unspecified Nullable facet defaults to true for property 'Rollup'. 
+    It is unusual for properties with default values to be nullable. 
+      An explicit Nullable='true' facet is recommended when null property values should be permitted.
+
+&lt;Property Name="Rollup" DefaultValue="MultipleHierarchies" Type="Aggregation.RollupType">...
+</pre>
+
+<p>Ralf: </p>
+<pre>
+https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Aggregation.V1.xml:85 Property Warning: 
+  Unspecified Nullable facet defaults to true for property 'PropertyRestrictions'. 
+    It is unusual for boolean-typed properties to allow null values. 
+      An explicit Nullable='true' facet is recommended when null property values should be permitted.
+
+&lt;Property Name="PropertyRestrictions" DefaultValue="false" Type="Edm.Boolean">...
+</pre>
+
+<p>Ralf: </p>
+<pre>
+https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Authorization.V1.xml:76 Property Warning: 
+  Unspecified Nullable facet defaults to true for property 'RequiredScopes'. 
+    It is unusual to for collection-typed properties to allow null items. 
+      An explicit Nullable='true' facet is recommended when null property values should be permitted.
+
+&lt;Property Name="RequiredScopes" Type="Collection(Edm.String)">...
+</pre>
+<p>Ralf: ODATA-1193 is OPEN</p>
+<p>Mike: these checks are great</p>
+<p>Gerald: check Aggregation issues</p>
+<p>Mike: check Authorization issues</p>
+<p>Ralf: Capabilities: </p>
+<pre>
+collection of filter functions --> Nullable=false
+maxlevels --> nullable=false
+</pre>
+<p>Ralf: Capabilities</p>
+
+
+<h3 id="6.3">6.3 Vocabularies: Annotation Examples and Example Values for types, parameters, request/response bodies</h3>
+
+<p>Ralf: ODATA-1194 and ODATA-1200</p>
+<p>Ralf: </p>
+<pre>
+&lt;Term Name="Example" Type="Core.ExampleType">
+  &lt;Annotation Term="Core.Description" String="A container for annotation examples" />
+  &lt;Annotation Term="Core.Example">
+    &lt;Record>
+      &lt;Annotation Term="Core.Description"
+        String="Note that the value of Core.Example is a record/object containing the annotation examples" />
+    &lt;/Record>
+  &lt;/Annotation>
+&lt;/Term>
+&lt;ComplexType Name="ExampleType">
+  &lt;Annotation Term="Core.Description" String="This type intentionally doesn't have properties, so it can only contain annotation examples" />
+&lt;/ComplexType>
+</pre>
+<p>Ralf: </p>
+<pre>
+&lt;Term Name="Example" Type="Core.ExampleValue" AppliesTo="EntityType ComplexType Parameter"/>
+&lt;ComplexType Name="ExampleValue" Abstract="true">
+  &lt;Property Name="Description" Type="Edm.String" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Description of the example value" />
+  &lt;/Property>
+&lt;/ComplexType>
+&lt;ComplexType Name="InlineExampleValue" BaseType="ExampleValue">
+  &lt;Property Name="Value" Type="Edm.String" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Example value for the custom parameter" />
+  &lt;/Property>
+&lt;/ComplexType>
+&lt;ComplexType Name="ExternalExampleValue" BaseType="ExampleValue">
+  &lt;Property Name="ExternalValue" Type="Edm.String" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Url reference to the value in its literal format" />
+  &lt;/Property>
+&lt;/ComplexType>
+</pre>
+
+<h4 id="6.3.1">6.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1194" rel="noopener noreferrer" target="_blank">ODATA-1194</a> - Add term Core.Example to allow including annotation examples in term definitions</h4>
+<p>Cf. section <a href="#6.3">6.3</a> for combined discussion</p>
+
+<h4 id="6.3.2">6.3.2 <a href="https://issues.oasis-open.org/browse/ODATA-1200" rel="noopener noreferrer" target="_blank">ODATA-1200</a> - ODATA-884 / Support sample values for types, parameters, request/response bodies</h4>
+<p>Cf. section <a href="#6.3">6.3</a> for combined discussion</p>
+
+<h2 id="7">7. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday August 02, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday August 09, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+<p>Mike, Ramesh and Ted cannot attend next week</p>
+<p>Ralf: Let's try it next week</p>
+
+<h2 id="8">8. AOB and wrap up</h2>
+<p>F2F in Redmond September 25-28</p>
+
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
