@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #224 Thursday August 09, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='e183b35148e5ff75526242485968cd7900b6e75060742b9fe2d8dc174fe850222314cbe6d45054aefbde9a70cc4f4b990b9305da2128de106a15687417ce960c' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #224 Thursday August 09, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-08-09 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+
+<pre>
+    Gerald Krause (SAP SE)
+    Mark Biamonte (Progress Software)
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46268">normative attendance sheet for this meeting (event_id=46268)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Agenda is approved unchanged as published</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+
+<h3 id="3.1">3.1 Minutes from August 02, 2018 TC meeting #223</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63669/odata-meeting-223_on-20180802-minutes-informal.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63669/odata-meeting-223_on-20180802-minutes-informal.html</a></p>
+<p>No quroum on that date, nothing to approve, thus minutes auto-approved unchanged as published</p>
+
+
+<h3 id="3.2">3.2 Minutes from July 26, 2018 TC meeting #222</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63491/odata-meeting-222_on-20180726-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63491/odata-meeting-222_on-20180726-minutes.html</a></p>
+<p>Minutes approved unchanged as published</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<h4 id="4.1.1">4.1.1 #0038 Prepare proposal for REST Profile / OData Essentials  Mike Pizzo  2018-08-08</h4>
+<p>Ralf: <a href="https://www.oasis-open.org/apps/org/workgroup/odata/download.php/63678/REST-EZ.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/apps/org/workgroup/odata/download.php/63678/REST-EZ.docx</a></p>
+<p>Mike:</p>
+<pre>
+Issue: To be popular with hobby developers and generate buzz we need libraries on popular platforms.
+Issue: Is everything in REST-EZ required?  i.e., expand? what filter functionality is required?  Should we define a simplified subset of the expression language?
+Should identify "levels" according to use cases
+Rather than "levels" could even consider (possibly overlapping) scenario-based "feature sets"
+</pre>
+<p>Mike: Relationship of REST-EZ to OpenAPI:</p>
+<pre>
+REST-EZ and OpenAPI
+
+OpenAPI is an extremely popular specification for documenting a REST API. Because REST-EZ APIs are REST APIs, 
+it is natural and encouraged for REST-EZ services to support OpenAPI.
+
+As the REST-EZ service description defines a superset of what a service might want to document through OpenAPI, 
+a suggested translation is defined for translating a REST-EZ service description to OpenAPI.
+
+Here is a link to the Microsoft library for converting OData CSDL->OpenAPI, 
+which is currently in beta: https://www.nuget.org/packages/Microsoft.OpenApi.OData/1.0.0-beta4
+
+We are working on updating this library with additional patterns and plan to open source the code.
+</pre>
+
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Nothing noted</p>
+
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 Data Aggregation: NEW or OPEN</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1207" rel="noopener noreferrer" target="_blank">ODATA-1207</a> - Clarify need for @odata.id in nested response structures</h4>
+<p>Ralf:</p>
+<pre>
+https://github.com/oasis-tcs/odata-abnf/pull/1
+</pre>
+<p><b>Gerald</b>: I <b>move</b> to resolve ODATA-1201 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1207 is OPEN</p>
+<p>Ralf: Check whether known libraries rely on either getting an @id or all key fields</p>
+
+<h2 id="6">6. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday August 16, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday August 13, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>F2F in Redmond September 25-28</p>
+
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
