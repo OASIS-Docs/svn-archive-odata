@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #226 Thursday August 23, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='f0a3e75db6d51526a11b6cc1042443ffdd25369bcdf70252564493b3ad42a3b1e6ff8423a5d4d40e84670ae8eccf00859ba6e7b0cecfcf6d7db7e65bd0c1aea7' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #226 Thursday August 23, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-08-23 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Mark Biamonte (Progress Software)
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46270">normative attendance sheet for this meeting (event_id=46270)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>New issue: </p>
+<pre>
+https://issues.oasis-open.org/browse/ODATA-1216 - vocabulary-related
+</pre>
+<p>Ralf: No further changes, agenda is approved</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+
+<h3 id="3.1">3.1 Minutes from August 09, 2018 TC meeting #224</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63732/odata-meeting-225_on-20180816-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63732/odata-meeting-225_on-20180816-minutes.html</a></p>
+<p>Minutes approved unchanged as published</p>
+<p>Ralf: Reminder: volunteer for minutes-keeper needed!</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p><p>Ralf: Mark provided new versions of the registration documents without redlining and handed them over to Chet Ensign</p>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 Data Aggregation: NEW or OPEN</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1215" rel="noopener noreferrer" target="_blank">ODATA-1215</a> - Clarify datatype of virtual property $count</h4>
+<p>Ralf: ODATA-1215 is OPEN</p>
+<p>Gerald:</p>
+<pre>
+GET ~/Sales?$apply=aggregate($count as SalesCount)
+{ 
+  "@odata.context": "$metadata#Sales(SalesCount)",
+  "value": [
+    { "@odata.id": null, "SalesCount": 8 }
+  ]
+}
+</pre>
+<p><b>Gerald</b>: I <b>move</b> to resolve ODATA-1215 as proposed. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1215 is RESOLVED as proposed</p>
+
+
+<h4 id="5.1.2">5.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1207" rel="noopener noreferrer" target="_blank">ODATA-1207</a> - Clarify need for @odata.id in nested response structures</h4>
+<p>Ralf: Defer this to next time Mike can join us</p>
+
+
+https://issues.oasis-open.org/browse/ODATA-1216
+Terms for POST/PATCH/PUT with system query options to shape response
+<p>Ralf: Add new terms</p>
+<pre>
+&lt;Term Name="InsertSupport" Type="Core.InsertSupportType">
+  &lt;Annotation Term="Core.Description" String="Advanced insert capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="InsertSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with insert requests" />
+  &lt;/Property>
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with insert requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+ 
+&lt;Term Name="UpdateSupport" Type="Core.UpdateSupportType">
+  &lt;Annotation Term="Core.Description" String="Advanced update capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="UpdateSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with update requests" />
+  &lt;/Property>
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with update requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+ 
+&lt;Term Name="ActionSupport" Type="Core.ActionSupportType">
+  &lt;Annotation Term="Core.Description" String="Advanced Action capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="ActionSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with action invocation requests" />
+  &lt;/Property>
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with action invocation requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+
+Description
+
+PATCH Orders(42)?$expand=Items($top=10)&$select=ID,Currency,TotalAmount,...
+</pre>
+<p>George: why not needed for Delete?</p>
+<p>Ralf: DELETE always returns 204 No Content</p>
+<p>George: where would these be applied?</p>
+<p>Ralf: on Entity Container if all resources support it, otherwise on entity sets, singletons, actions</p>
+<p>Ralf: ODATA-1216 is OPEN</p>
+<p>Ralf: Updated proposal:</p>
+<pre>
+&lt;Term Name="InsertSupport" Type="Core.InsertSupportType" AppliesTo="EntityContainer EntitySet Singleton Action">
+  &lt;Annotation Term="Core.Description" String="Advanced insert capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="InsertSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with insert requests" />
+  &lt;/Property>
+  &lt;Property Name="SelectSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with insert requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+ 
+&lt;Term Name="UpdateSupport" Type="Core.UpdateSupportType" AppliesTo="EntityContainer EntitySet Singleton Action">
+  &lt;Annotation Term="Core.Description" String="Advanced update capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="UpdateSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with update requests" />
+  &lt;/Property>
+  &lt;Property Name="SelectSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with update requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+ 
+&lt;Term Name="ActionSupport" Type="Core.ActionSupportType" AppliesTo="EntityContainer EntitySet Singleton Action">
+  &lt;Annotation Term="Core.Description" String="Advanced Action capabilities" />
+&lt;/Term>
+&lt;ComplexType Name="ActionSupportType">
+  &lt;Property Name="ExpandSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $expand with action invocation requests" />
+  &lt;/Property>
+  &lt;Property Name="SelectSupported" Type="Edm.Boolean" Nullable="false">
+    &lt;Annotation Term="Core.Description" String="Service supports $select with action invocation requests" />
+  &lt;/Property>
+&lt;/ComplexType>
+</pre>
+<p>Ralf: </p>
+<pre>
+Default behavior: expect only new services to advertise the capability
+So would expect that absence of the annotation means not supported
+</pre>
+<p>Ralf: All agree that not specifying a default value for the "Supported" properties is the right choice</p>
+<p>Ralf: It's also in line with the existing term BatchSupport</p>
+<p><b>Mark</b>: I <b>move</b> that ODATA-1216 be resolved as proposed. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1216 is RESOLVED as proposed</p>
+
+<h3 id="5.2">5.2 Vocabularies: NEW or OPEN with concrete proposal</h3>
+
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1209" rel="noopener noreferrer" target="_blank">ODATA-1209</a> - Term for original OData version of (auto-)converted $metadata</h4>
+
+<p>Ralf: We have several cases of generic clients that can interact with V2 and V4 services and internally only use V4 syntax and semantics. One aspect of this is that the client converts the V2 $metadata into V4 $metadata and needs to "remember" whether the original protocol version - and the one to use for URL generation and payload serialization is something else than V4.</p>
+<p>Mark: seems to be an implementation detail</p>
+<p>George: not run into that problem</p>
+<p>Ralf: Will close this without action</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1204" rel="noopener noreferrer" target="_blank">ODATA-1204</a> - Vocabularies Document references OData Version 4.01. Part 3: Common Schema Definition Language (CSDL)</h4>
+<p>Ralf: Part 3 doesn't exist any more</p>
+<p>Ralf: Proposal:</p>
+ <pre>
+In the Related Work section of the OData Vocabularies document remove the sub-bullet that references 
+ 
+ OData Version 4.01. Part 3: Common Schema Definition Language (CSDL)
+ 
+and replace with references to
+ 
+OData Common Schema Definition Language (CSDL) JSON Representation Version 4.01
+OData Common Schema Definition Language (CSDL) XML Representation Version 4.01
+</pre>
+<p>Ralf: ODATA-1204 is OPEN</p>
+<p><b>George</b>: I <b>move</b> to approve ODATA-1204 as proposed. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1204 is RESOLVED as proposed</p>
+
+<h4 id="5.2.3">5.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1176" rel="noopener noreferrer" target="_blank">ODATA-1176</a> - Capabilities: add new term SelectRestrictions</h4>
+<p>Ralf: Similar to other xxxRestrictions add a SelectRestrictions structured term with (for now) a single property Selectable of type Boolean:
+</p>
+<pre>
+Example:
+ 
+&lt;Annotation Term="Capabilities.SelectRestrictions">
+  &lt;Record>
+    &lt;PropertyValue Property="Selectable" Bool="false" />
+  &lt;/Record>
+ &lt;/Annotation>
+</pre>
+<p>Ralf: Proposal</p>
+ <pre>
+&lt;Term Name="SelectRestrictions" Type="Capabilities.SelectRestrictionsType" AppliesTo="EntitySet Singleton">
+  &lt;Annotation Term="Core.Description" String="Restrictions on selecting properties" />
+&lt;/Term>
+&lt;ComplexType Name="SelectRestrictionsType">
+  &lt;Property Name="Selectable" Type="Edm.Boolean" DefaultValue="true">
+    &lt;Annotation Term="Core.Description" String="$select is supported" />
+  &lt;/Property>
+&lt;/ComplexType>
+</pre>
+<p>Ralf: Alternative term would be "SelectSupported" similar to existing TopSupported:</p>
+<pre>
+&lt;Term Name="TopSupported" Type="Core.Tag" DefaultValue="true" AppliesTo="EntitySet">
+  &lt;Annotation Term="Core.Description" String="Supports $top" />
+&lt;/Term>
+</pre>
+<p>Ralf: New proposal:</p>
+<pre>
+&lt;Term Name="SelectSupported" Type="Core.Tag" Nullable="true" DefaultValue="true" AppliesTo="EntitySet">
+  &lt;Annotation Term="Core.Description" String="Supports $select" />
+&lt;/Term>
+</pre>
+<p>: Newer proposal:</p>
+<pre>
+&lt;Term Name="SelectSupported" Type="Core.Tag" Nullable="false" DefaultValue="true" AppliesTo="EntitySet">
+  &lt;Annotation Term="Core.Description" String="Supports $select" />
+&lt;/Term>
+</pre>
+<p>Ralf: Even newer proposal:</p>
+<pre>
+&lt;Term Name="SelectSupported" Type="Core.Tag" Nullable="false" DefaultValue="true" AppliesTo="EntitySet Singleton">
+  &lt;Annotation Term="Core.Description" String="Supports $select" />
+&lt;/Term>
+</pre>
+<p><b>George</b>: I <b>move</b> to approve ODATA-1176 as modified. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1176 is RESOLVED as proposed</p>
+
+<h4 id="5.2.4">5.2.4 <a href="https://issues.oasis-open.org/browse/ODATA-1167" rel="noopener noreferrer" target="_blank">ODATA-1167</a> - Add way to specify which batch formats (if any) are supported by a service</h4>
+<p>Ralf: Add a SupportedFormats property to the BatchSupportType:</p>
+<pre>
+&lt;Property Name="SupportedFormats" Type="Collection(Edm.String)" Nullable="false">
+  &lt;Annotation Term="Core.Description" String="Media types of supported formats for $batch" />
+  &lt;Annotation Term="Core.IsMediaType" />
+  &lt;Annotation Term="Validation.AllowedValues">
+    &lt;Collection>
+      &lt;Record>
+        &lt;PropertyValue Property="Value" String="multipart/mixed" />
+        &lt;Annotation Term="Core.Description"
+          String="Multipart Batch Format, see http://docs.oasis-open.org/odata/odata/v4.01/cs01/part1-protocol/odata-v4.01-cs01-part1-protocol.html#sec_MultipartBatchFormat" />
+      &lt;/Record>
+      &lt;Record>
+        &lt;PropertyValue Property="Value" String="application/json" />
+        &lt;Annotation Term="Core.Description"
+          String="JSON Batch Format, see http://docs.oasis-open.org/odata/odata-json-format/v4.01/cs01/odata-json-format-v4.01-cs01.html#sec_BatchRequestsandResponses" />
+      &lt;/Record>
+    &lt;/Collection>
+  &lt;/Annotation>
+&lt;/Property>
+</pre>
+<p>Ralf: Short form:</p>
+<pre>
+Add a SupportedFormats property to the BatchSupportType:
+ 
+&lt;Property Name="SupportedFormats" Type="Collection(Edm.String)" Nullable="false">
+  &lt;Annotation Term="Core.Description" String="Media types of supported formats for $batch" />
+  &lt;Annotation Term="Core.IsMediaType" />
+&lt;/Property>
+
+plus restriction on allowed values:
+ 
+&lt;Annotation Term="Validation.AllowedValues">
+  &lt;Collection>
+    &lt;Record>
+      &lt;PropertyValue Property="Value" String="multipart/mixed" />
+      &lt;Annotation Term="Core.Description"
+        String="Multipart Batch Format, see http://docs.oasis-open.org/odata/odata/v4.01/cs01/part1-protocol/odata-v4.01-cs01-part1-protocol.html#sec_MultipartBatchFormat" />
+    &lt;/Record>
+    &lt;Record>
+      &lt;PropertyValue Property="Value" String="application/json" />
+      &lt;Annotation Term="Core.Description"
+        String="JSON Batch Format, see http://docs.oasis-open.org/odata/odata-json-format/v4.01/cs01/odata-json-format-v4.01-cs01.html#sec_BatchRequestsandResponses" />
+    &lt;/Record>
+  &lt;/Collection>
+&lt;/Annotation>
+</pre>
+<p>Ralf: Annotation example:</p>
+<pre>
+@Capabilities.BatchSupport:{
+  SupportedFormats: ["application/json", "multipart/mixed" ]
+}
+</pre>
+<p>Ralf: ODATA-1167 is OPEN</p>
+<p><b>Mark</b>: I <b>move</b> that ODATA-1167 be resolved as proposed. <b>Ramesh</b> seconds.</p>
+<p>Ralf: ODATA-1167 is RESOLVED as proposed</p>
+
+<h4 id="5.2.5">5.2.5 <a href="https://issues.oasis-open.org/browse/ODATA-1064" rel="noopener noreferrer" target="_blank">ODATA-1064</a> - Add ability to annotate collections to return only count and NextLink</h4>
+<p>George: agreement with Mike reached, wait for Mike to recap the proposal</p>
+
+
+<h3 id="5.3">5.3 V4.01: NEW or OPEN</h3>
+
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1210" rel="noopener noreferrer" target="_blank">ODATA-1210</a> - CSDL ReturnType element needs to specify rules for Nullable and Collection with entity types</h4>
+<p>Ralf: Description</p>
+<pre>
+It is reasonable to assume:
+ 
+A collection of entities never contains null because the null entity has no meaning.
+A function returning a single entity would have to return 204 No Content to signal no entity returned, 
+similar to following a single-valued navigation property with nothing associated at that point in time.
+Therefore:
+ 
+A function returning entities behaves like a navigation property.
+A function returning structured or primitive instances behaves like a structural property.
+In regard to CSDL XML/JSON 4.01, we should specify:
+ 
+Nullable should never be specified for a Collection(SomeEntityType), and it must always be considered 
+to be false by default. This would bring consistency with navigation properties.
+ 
+Going one step further, we should probably apply this reasoning to Parameter elements, i.e. a parameter 
+of type Collection(SomeEntityType) should also never have an explicit Nullable facet.
+</pre>
+<p>Ralf: ODATA-1210 is OPEN</p>
+<p><b>Mark</b>: I <b>move</b> ODATA-1210 be resolved as proposed. <b>Ramesh</b> seconds.</p>
+<p>Ralf: ODATA-1210 is RESOLVED as proposed</p>
+
+<h4 id="5.3.2">5.3.2 <a href="https://issues.oasis-open.org/browse/ODATA-1203" rel="noopener noreferrer" target="_blank">ODATA-1203</a> - Allow numeric indexes in Path constructs within annotations</h4>
+<p>Ralf: Description</p>
+<pre>
+With ODATA-1061 we allowed key segments in parenthesis syntax after path segments that identify a collection of entities.
+ 
+A logical extension is allowing numeric indexes to reference entities or complex type instances within a collection:
+ 
+&lt;Annotation Term="Some.Term" Path="ComplexCollection/0/SomeProperty" />
+This would address the first item in the collection. If the item is structured, additional path segments can follow after the index segment.
+</pre>
+<p>Ralf: Proposal</p>
+<pre>
+Path expressions allow index segments after path segments that identify a collection. 
+The index is zero-based and MUST be an integer literal. Negative integers count from the end of the collection, 
+with -1 representing the last item in the collection.
+ 
+This key syntax can only be used in Path expressions as only these refer to instance values.
+ 
+It cannot be used in expressions for model references, i.e. PropertyPath, NavigationPropertyPath, AnnotationPath, 
+and their abstract supertypes AnyPropertyPath and AnyPath.
+ 
+Optional extension: this could be generalized to allow path expressions as indexes if we make path expressions 
+to be used as an index distinguishable from path expressions that navigate into structured collection items. 
+The natural choice would be the # symbol:
+ 
+&lt;Annotation Term="Some.Term" Path="ComplexCollection/#(ComplexPropertyNextToComplexCollection/IntegerProperty)/SomePropertyofComplexItem" />
+The # symbol so far is only used to separate a term from a qualifier, so the sequence /#( cannot appear so far. 
+Using parentheses around the path to the index is necessary to mark the end of the index path.
+ 
+An even more powerful alternative would be to add a templating-style syntax using e.g. curly braces
+ 
+&lt;Annotation Term="Some.Term" Path="ComplexCollection/{path/to/something/that/results/in/a/valid/path/segment}/SomePropertyofComplexItem" />
+Here the result of evaluating the path _expression_ within the curly braces is then used as a path segment 
+for the "outer" path - of course with nesting. If the result is a number, it is treated as an index for the collection, 
+if it is a string, it is treated as a path.
+</pre>
+<p>Ralf: ODATA-1203 is OPEN</p>
+
+<h2 id="7">7. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday August 30, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday September 06, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+<p>George: may not be able to attend on September 06</p>
+
+<h2 id="8">8. AOB and wrap up</h2>
+<p>Hotels for F2F</p> 
+<pre>
+Name of hotel: Element Seattle Redmond
+Street: 15220 NE SHEN ST SUITE 100
+Postal code/City: 98052 Redmond (United States)
+</pre>
+<p>Ralf: That's where Gerald and I will stay</p>
+
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
