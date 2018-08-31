@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #227 Thursday August 30, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='c84cc610d5c45167f9f031aae582152ed6a09663bd2b20d2d1d6a4a915fbe588557c836d98d9bc62056616d4af90886207daaf72077670eca3ecd97b96fc1096' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #227 Thursday August 30, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-08-30 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46271">normative attendance sheet for this meeting (event_id=46271)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf: Add to 5.d:</p>
+<pre>
+https://issues.oasis-open.org/browse/ODATA-1163 - case function
+</pre>
+<p>Ralf: No further changes, agenda is approved</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+
+<h3 id="3.1">3.1 Minutes from August 23, 2018 TC meeting #226</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63841/odata-meeting-226_on-20180823-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63841/odata-meeting-226_on-20180823-minutes.html</a></p>
+<p>Minutes approved unchanged as published</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Mark: Chet Ensign submitted the registration documents yesterday</p>
+<p>Mark will register on the IANA mailing list to keep us updated</p>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1176" rel="noopener noreferrer" target="_blank">ODATA-1176</a> - Capabilities: add new term SelectRestrictions</h4>
+<p>Ralf: <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/14" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/14</a></p>
+<p>Ralf: Three changed files: <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/14/files" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/14/files</a></p>
+<p>Ralf: </p>
+<pre>
+&lt;Term Name="SelectSupported" Type="Core.Tag" Nullable="false" DefaultValue="true" AppliesTo="EntitySet Singleton">
+  &lt;Annotation Term="Core.Description" String="Supports $select" />
+&lt;/Term>
+</pre>
+<p>Hubert: how to express that a complex or navigation property does not support $select</p>
+<p><b>Hubert</b>: I <b>move</b> to reject the current application of this issue. <b>Mark</b> seconds.</p>
+<p>Ralf: No objections, application is rejected</p>
+<p><b>Hubert</b>: I <b>move</b> to reject the current proposal. <b>Mark</b> seconds.</p>
+<p>Ralf: No objection, ODATA-1176 is OPEN again</p>
+<p><b>Hubert</b>: I propose to also add SelectSupported to the CollectionPropertyRestrictionsType and NavigationPropertyRestriction in our capabilities vocabulary</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1176 as per the amended proposal. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1176 is RESOLVED with the amended proposal</p>
+<p>Ralf: </p>
+<pre>
+@NavigationRestrictions: {
+RestrictedProperties:[
+  {
+     NavigationProperty: Customers,
+     TopSupported:false
+  }
+]}
+</pre>
+<p>Ralf: </p>
+<pre>
+Need some "global" flag "CanDoSelectWithNestedQueryOptions" applicable to entity container
+Probably also to entity set and singleton
+Defer to F2F and discuss in context of ODATA-1005 - capabilities for all new V4.01 functionality
+</pre>
+<p>George: Placeholder for discussion on how to facilitate conversations between this committee and external organizations like DMTF Redfish.  Perhaps an alliance relationship.</p>
+
+<h4 id="5.1.2">5.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1167" rel="noopener noreferrer" target="_blank">ODATA-1167</a> - Add way to specify which batch formats (if any) are supported by a service</h4>
+
+<p>Ralf: Add a SupportedFormats property to the BatchSupportType:</p>
+<pre>
+&lt;Property Name="SupportedFormats" Type="Collection(Edm.String)" Nullable="false">
+  &lt;Annotation Term="Core.Description" String="Media types of supported formats for $batch" />
+  &lt;Annotation Term="Core.IsMediaType" />
+  &lt;Annotation Term="Validation.AllowedValues">
+    &lt;Collection>
+      &lt;Record>
+        &lt;PropertyValue Property="Value" String="multipart/mixed" />
+        &lt;Annotation Term="Core.Description"
+          String="Multipart Batch Format, see http://docs.oasis-open.org/odata/odata/v4.01/cs01/part1-protocol/odata-v4.01-cs01-part1-protocol.html#sec_MultipartBatchFormat" />
+      &lt;/Record>
+      &lt;Record>
+        &lt;PropertyValue Property="Value" String="application/json" />
+        &lt;Annotation Term="Core.Description"
+          String="JSON Batch Format, see http://docs.oasis-open.org/odata/odata-json-format/v4.01/cs01/odata-json-format-v4.01-cs01.html#sec_BatchRequestsandResponses" />
+      &lt;/Record>
+    &lt;/Collection>
+  &lt;/Annotation>
+&lt;/Property>
+</pre>
+<p>Ralf: <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/17/files" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/17/files</a></p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1167 as proposed.</p>
+<p><b>Hubert</b>: I <b>move</b> to close ODATA-1167 as applied. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1167 is CLOSED as applied</p>
+
+
+<h3 id="5.2">5.2 Data Aggregation: NEW or OPEN</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1207" rel="noopener noreferrer" target="_blank">ODATA-1207</a> - Clarify need for @odata.id in nested response structures</h4>
+<p>Mike: </p>
+<pre>
+Propose: in OData 4.01, say that the absence of an @id and key properties means that the returned entity cannot be read, updated, or compared to other entities.
+That would mean that, for the JSON minimal metadata, if you didn't select the key properties you might not be able to update (but in another format, 
+or full metadata, you might be able to update).  We would have to make a general rule that, if you apply a select, you must include the key 
+properties if you want to update.  This would be a bit of a step backward for 4.01.
+I'm okay with omitting the id in a 4.01 aggregation response, since that was never updatable anyway.  Just concerned about relaxing for general case.
+We *can* make the general statement that an entity that does not have an id cannot be reread, updated, or compared (or key properties in minimal).
+</pre>
+<p>Mike: defer to F2F</p>
+ 
+<h2 id="6">6. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday September 06, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday September 13, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday September 20, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+<p>George can't make next week</p>
+<p>Hubert can't make September 20</p>
+<p>George: may not be able to attend on September 06</p>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
