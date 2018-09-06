@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #228 Thursday September 06, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='5a0e3cf1e41b68a639f3b1ed08d09e072479c0065b189afc9849da099ed5a072d6e467d67ae3fc3a9f4efc01038368983c563f07f9b18cf2f540a197f8aa44ff' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #228 Thursday September 06, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-09-06 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46272">normative attendance sheet for this meeting (event_id=46272)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Agenda is approved</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+
+<h3 id="3.1">3.1 Minutes from August 30, 2018 TC meeting #227</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63860/odata-meeting-227_on-20180830-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63860/odata-meeting-227_on-20180830-minutes.html</a></p>
+<p>Mike: minutes look fine</p>
+<p>Minutes are approved!</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Ralf: Documents received by IANA, one question, Mark will answer it</p>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1163" rel="noopener noreferrer" target="_blank">ODATA-1163</a> - A Case for Common Expressions</h4>
+<p>Ralf:</p> 
+<pre>
+expression case(Edm.Boolean:expression, ..., Edm.Boolean:expression)
+expression case(Edm.Boolean:expression, ..., Edm.Boolean:expression,expression)
+expression case(Edm.Boolean:expression, ..., Edm.Boolean:expression,true:expression)
+</pre>
+<p><b>Mike</b>: I <b>move</b> we modify the case statement introduced by ODATA-1163 by removing the final default argument. The same can be achieved using true:expression as the final argument. <b>Hubert</b> seconds.</p>
+<p>Ralf: No objection, motion passes</p>
+<p><b>Mike</b>: I <b>move</b> we close OData-1163 as applied, including the removal of the final default argument. <b>Gerald</b> seconds.</p>
+<p>Ralf: No objections, motion passes</p>
+
+<h3 id="5.2">5.2 Vocabularies: NEW or OPEN with concrete proposal</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1193" rel="noopener noreferrer" target="_blank">ODATA-1193</a> - Automated vocabulary checks indicate some potential issues</h4>
+<p>Ralf: <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/19" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/19</a></p>
+<p><b>Mike</b>: I <b>move</b> we resolve OData-1193 by applying the changes proposed in https://github.com/oasis-tcs/odata-vocabularies/pull/19. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1193 is RESOLVED as proposed</p>
+<p><b>Hubert</b>: I <b>move</b> to close ODATA-1193 as applied. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1193 is CLOSED as applied</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1170" rel="noopener noreferrer" target="_blank">ODATA-1170</a> - Allow @odata.type next to $EnumMember for isomorphy to CSDL XML</h4>
+<p>Ralf: Current</p>
+<pre>
+"@com.odata.v4.technical.scenario.TermEnum": {
+  "$EnumMember": "String1,String3"
+}
+</pre>
+<p>Ralf: Proposed</p>
+<pre>
+"@com.odata.v4.technical.scenario.TermEnum": "String1,String3"
+</pre>
+<p>Ralf: Current with type</p>
+<pre>
+"@com.odata.v4.technical.scenario.TermEnum": {
+  "$EnumMember@odata.type": "#Namespace1_Alias.ENString",
+  "$EnumMember": "String1,String3"
+}
+"@com.odata.v4.technical.scenario.TermEnum": {
+  "$EnumMember@odata.type": "#Namespace1_Alias.ENString",
+  "$EnumMember": "String1,String3"
+}
+</pre>
+<p>Ralf: New short form</p>
+<pre>
+"@com.odata.v4.technical.scenario.TermEnum@odata.type": "#Namespace1_Alias.ENString",
+"@com.odata.v4.technical.scenario.TermEnum": "String1,String3"
+</pre>
+<p><b>Gerald</b>: I <b>move</b> to close ODATA-1170 as applied. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1170 is CLOSED as applied</p>
+
+<h3 id="5.3">5.3 V4.01: NEW or OPEN</h3>
+
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1197" rel="noopener noreferrer" target="_blank">ODATA-1197</a> - Chapter 21 Error Response: replace misleading "code" values with FOO or BAR</h4>
+<p>Ralf: ODATA-1197 is OPEN</p>
+<p>Mike: use err007 or something similar instead of foo, bar, and baz</p>
+<p>Ralf: how about</p>
+<pre>
+catch22#
+err123
+not42
+</pre>
+<p>Ralf: Current example:</p>
+<pre>
+{
+  "error": {
+    "code": "501",
+    "message": "Unsupported functionality",
+    "target": "query",
+    "details": [
+      {
+       "code": "301",
+       "target": "$search", 
+       "message": "$search query option not supported"
+      }
+    ],
+    "innererror": {
+      "trace": [...],
+      "context": {...}
+    }
+  }
+}
+</pre>
+<p>Ralf: </p>
+<pre>
+err123
+fourtytwo
+</pre>
+<p><b>Mike</b>: I <b>move</b> to resolve ODATA-1197 by substituting the values "err123" and "fourtytwo". <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1197 is RESOLVED as proposed</p>
+
+<h4 id="5.3.2">5.3.2 <a href="https://issues.oasis-open.org/browse/ODATA-1195" rel="noopener noreferrer" target="_blank">ODATA-1195</a> - 11.2.6.6: value of $search is search expression, not boolean expression</h4>
+<p>Ralf: ODATA-1195 is OPEN</p>
+<p><b>Mike</b>: I <b>move</b> we approve ODATA-1195 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1195 is RESOLVED as proposed</p>
+
+<h4 id="5.3.3">5.3.3 <a href="https://issues.oasis-open.org/browse/ODATA-1196" rel="noopener noreferrer" target="_blank">ODATA-1196</a> - Clarify update of media streams</h4>
+<p>Ralf: Description</p>
+<pre>
+Section 8.2.8.7 explicitly forbids return=representation for updating stream property values but allows it for updating media entity streams.
+
+Also the text does not explicitly state that 204 No Content is the only response for updating stream property values, 
+and that it is the default response for updating media entity streams.
+</pre>
+<p>Ralf: Proposal</p>
+<pre>
+Allow preference return=representation for all requests and make clear that the default is "204 No Content" for updating both kinds of streams.
+</pre>
+<p>Ralf: ODATA-1196 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1196 as proposed. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1196 is RESOLVED as proposed</p>
+
+<h4 id="5.3.4">5.3.4 <a href="https://issues.oasis-open.org/browse/ODATA-1217" rel="noopener noreferrer" target="_blank">ODATA-1217</a> - Clients should read symbolic values in CSDL case-insensitive</h4>
+<p>Ralf: ODATA-1217 is OPEN</p>
+<p>Ralf: </p>
+<pre>
+Services SHOULD use current casing, all-lowercase
+Clients SHOULD accept any casing, even for 4.0 services
+</pre>
+<p>Mike: </p>
+<pre>
+Services SHOULD use the casing specified in the specification; 
+clients SHOULD handle these symbolic values in a case-insensitive manner in order to be more robust.
+</pre>
+<p>Mike: More specifically:</p>
+<pre>
+Services SHOULD use lower case for symbolic values "variable" and "floating" for scale, and "max" for MaxLength, as specified in the specification;
+clients SHOULD handle these symbolic values in a case-insensitive manner in order to be more robust.
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1217 as per the amended proposal. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1217 is RESOLVED as proposed</p>
+
+<h2 id="6">6. Next meetings</h2>
+<p>Mike: conference room for F2F is reserved. The meetings will be taking place in building 41, Conf Room 64, on the Redmond Main Campus.</p>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday September 13, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday September 20, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Face-to-Face Thursday &amp; Friday September 27 &amp; 28, 2018 during 9-17 am PDT &amp; 9-15 PDT (18:00-02:00 CEST &amp; 18:00-00:00 CEST)
+</pre>
+<p>Hubert might not make September 20</p>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
