@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #229 Thursday September 13, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='60596fda15608ace44c92e0100e781bc101a0619fb5a96800c1679fb3da56f790370a9397e175ce43f4f5bf32f5e4f5ec89b556aa7dc3780f09ec8ecb6ec8f93' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #229 Thursday September 13, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-09-13 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    ? Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    ? Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46273">normative attendance sheet for this meeting (event_id=46273)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf: New issues opened since Monday:</p>
+<pre>
+- ODATA-1221 Apply, as much as possible, our JSON Format to our annotations as well
+- ODATA-1220 Instance annotations section only refers to the XML CSDL, not JSON CSDL
+- ODATA-1219 Be more explicit about the purpose of $DefaultValue in a Term definition
+</pre>
+<p>No more changes, agenda is approved.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from September 06, 2018 TC meeting #228</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63900/odata-meeting-228_on-20180906-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63900/odata-meeting-228_on-20180906-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Ralf: Feedback from IANA: why no OData- prefix for Isolation and EntityID</p>
+<p>Ralf: Cf. section <a href="#5.1.1">5.1.1</a></p> 
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 Related to IANA Registration</h3>
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1223" rel="noopener noreferrer" target="_blank">ODATA-1223</a> - Add OData- prefix back to Entity-Id and Isolation headers</h4>
+<p>Ralf: ODATA-1223 is OPEN</p>
+<p>Ralf: Discussion on EntityID versus Location header, Hubert to open an issue to make EntityID header optional if value is identical to Location header value</p>
+<p>Ralf: Discussion on Isolation to be tracked in ODATA-1223</p>
+<p>Ralf: Mike to look into possible value lists for "Isolation", e.g. SQL isolation levels</p>
+
+<h3 id="5.2">5.2 Vocabularies: NEW or OPEN with concrete proposal</h3>
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1222" rel="noopener noreferrer" target="_blank">ODATA-1222</a> - Validation: add terms minItems and maxItems</h4>
+<p>Ralf:</p>
+<pre>
+Add terms minItems and maxItems that apply to anything collection-valued and allows specifying the expected minimum and maximum number of items in the collection.
+
+Similar to minimum and maximum this is along the lines of JSON Schema minItems and maxItems, see https://tools.ietf.org/html/draft-handrews-json-schema-validation-01#section-6.4.3
+</pre>
+<p>Hubert: why lowerCamelCase?</p>
+<p>Ralf: typo, should be MinItems and MaxItems to be in sync with our other terms</p>
+<p>Ralf: ODATA-1222 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1222 as proposed. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1222 is RESOLVED as proposed</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1221" rel="noopener noreferrer" target="_blank">ODATA-1221</a> - Apply, as much as possible, our JSON Format to our annotations as well</h4>
+<p>Ralf:</p>
+<pre>
+{
+  [
+    {
+      "$DateTimeOffset": "2013-04-08T23:00:00.0Z"
+    }
+  ],
+  "$Function": "odata.UriEncode"
+}
+</pre>
+<p>Ralf:</p>
+<pre>
+2013-04-08T23:00:00.0Z
+With simplified representation this (2013-04-08T23:00:00.0Z) would become
+{
+  [
+    "2013-04-08T23:00:00.0Z"
+  ],
+  "$Function": "odata.UriEncode"
+}
+</pre>
+<p>Ralf: Less than:</p>
+<pre>
+{
+  "$Lt": [
+    {
+      "$Path": "Price"
+    },
+    {
+      "$Int": 20
+    }
+  ]
+},
+</pre>
+<p>From proposal related to ODATA-1170</p>
+<p>Ralf: An alternative representation that is more consistent with CSDL JSON itself is to use a member $Type next to $EnumMember as it is done in the $Cast and $IsOf expressions:</p>
+<pre>
+"@com.odata.v4.technical.scenario.TermEnum": {
+  "$Type": "Namespace1_Alias.ENString",
+  "$EnumMember": "String1,String3"
+}
+
+Instead of
+
+"@com.odata.v4.technical.scenario.TermEnum": {
+  "$EnumMember@odata.type": "#Namespace1_Alias.ENString",
+  "$EnumMember": "String1,String3"
+}
+</pre>
+<p>Ralf: Back to the example for less than:</p>
+<pre>
+{
+  "$Lt": [
+    {
+      "$Path": "Size"
+    },
+    {
+      "$EnumMember": "XXL"
+    }
+  ]
+},
+</pre>
+<p>Mike: wrapper objects for constant values only needed where we use arrays</p>
+<p>Ralf: Wrapper objects as discussed for JSON Format:</p>
+<pre>
+{
+   value: "XXL",
+   "@type": "#my.EnumType"
+}
+</pre>
+<p>Hubert: park this issue for the F2F</p>
+<p>Michael Pizzo: </p>
+<pre>
+{
+  "$Lt": [
+      "Edm.PropertyPath": "Size",
+      "Namespace1_Alias.SizeEnum": "XXL"
+  ]
+},
+</pre>
+<p>Michael Pizzo: trying to do something like:</p>
+<pre>
+{
+  "$Lt": {
+      "Edm.PropertyPath": "Size",
+      "Namespace1_Alias.SizeEnum": "XXL"
+  }
+},
+</pre>
+<p>Mike: except properties aren't ordered. So I made them an array, but then they have to be an array of objects...</p>
+<pre>
+{
+  "$Lt": [
+      {"Edm.PropertyPath": "Size"},
+      {"Namespace1_Alias.SizeEnum": "XXL"}
+  ]
+},
+</pre>
+<p>Hubert: </p>
+<pre>
+{
+  "$Lt": [
+    {
+  "@type": "Edm.PropertyPath",
+      "$value": "Size"
+    },
+    {
+  "@type": "Namespace1_Alias_SizeEnum",
+      "$value": "XXL"
+    }
+  ]
+},
+</pre>
+<p>Ralf: ODATA-1221 is OPEN</p>
+
+<h4 id="5.2.3">5.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1220" rel="noopener noreferrer" target="_blank">ODATA-1220</a> - Instance annotations section only refers to the XML CSDL, not JSON CSDL</h4>
+<p>Ralf: Description</p>
+<pre>
+In our OData JSON format specification, chapter 20 Instance Annotations, we, only, refer to the XML CSDL. 
+I think what we really are trying to say is that the annotations have to be defined in CSDL, irrespective of the format, 
+and should find a way to express that here.
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+Add/correct wording to express that annotations have to be defined in CSDL, irrespective of the format used.
+</pre>
+<p>Ralf: ODATA-1220 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1220 as proposed. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1220 is RESOLVED as proposed</p>
+
+<h4 id="5.2.4">5.2.4 <a href="https://issues.oasis-open.org/browse/ODATA-1219" rel="noopener noreferrer" target="_blank">ODATA-1219</a> - Be more explicit about the purpose of $DefaultValue in a Term definition</h4>
+<p>Ralf: Description</p>
+<pre>
+It appears to be unclear what the purpose is of having a $DefaultValue for a term definition in our JSON CSDL as, 
+as stated in the specification as is, in our JSON CSDL a value MUST always be specified anyway. 
+And while a $DefaultValue might be obvious for some terms, most notably boolean typed terms (read: tags) where the values is typically true, 
+and there maybe a value for some enum and numerically based terms, this is less so the case for any of the other types.
+
+The reference to it being for documentation purposes raised different questions.
+
+On the other hand, if a term is of a structured type, default values of the individual structural properties are indeed implied in absence 
+of the property, which is not the case for terms not being applied to any model element it could have been applied to, 
+which further would speak to not having a $DefaultValue in terms potentially causing confusion.
+
+Our XML CSDL however didn't require the value to be there, merely 'tagging' a model element with the annotation term would suffice, 
+implying the DefaultValue specified in the XML CSDL. 
+Therefore, arguably, the only remaining 'function' of this $DefaultValue is to allow for full fidelity round-tripping between 
+our XML and JSON versions of the CSDL.
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+At a minimum I think we should be extremely clear in our JSON CSDL specification that this full fidelity between the two formats of 
+our CSDL is the sole purpose of this $DefaultValue to exists and to not confuse it with $DefaultValue of properties that, when omitted, 
+are presumed to be applied.
+</pre>
+<p>Ralf: ODATA-1219 is OPEN</p>
+<p><b>Stefan</b>: I <b>move</b> to resolve ODATA-1219 as proposed including the updated wording. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1219 is RESOLVED as proposed</p>
+
+<h3 id="5.3">5.3 V4.01: NEW or OPEN</h3>
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1189" rel="noopener noreferrer" target="_blank">ODATA-1189</a> - Conformance: Nullable for collections</h4>
+<p>Ralf: Description</p>
+<pre>
+Chapter 17 Conformance states:
+
+12.  SHOULD specify the Nullable facet for collections
+
+This makes sense in CSDL XML where Nullable defaults to true and collections weren't considered initially.
+
+In CSDL JSON $Nullable defaults to false for single- and collection-valued properties, so no need to state
+</pre>
+<p>Ralf: Remove conformance statements in CSDL JSON, keep it only in CSDL XML</p>
+<pre>
+12.  SHOULD specify the Nullable facet for collections
+
+14.  MUST specify the Nullable facet for collections
+</pre>
+<p>Ralf: ODATA-1189 is OPEN</p>
+<p><b>Mike</b>: I <b>move</b> we resolved ODATA-1189 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1189 is RESOLVED as proposed</p>
+
+<h4 id="5.3.2">5.3.2 <a href="https://issues.oasis-open.org/browse/ODATA-1190" rel="noopener noreferrer" target="_blank">ODATA-1190</a> - Add matchesPattern as a $filter function</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Add matchesPattern as a $filter function:
+
+Edm.Boolean matchesPattern(Edm.String,Edm.String)
+
+The matchesPattern function returns true if the second parameter string value evaluates to a 
+[[ECMAScript]|http://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/cs01/odata-csdl-xml-v4.01-cs01.html#ECMAScript] (JavaScript) 
+regular expression and the result of the first argument string matches that regular expression, using syntax and semantics of 
+[[ECMAScript]|http://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/cs01/odata-csdl-xml-v4.01-cs01.html#ECMAScript] regular expressions, 
+otherwise it returns false.
+</pre>
+<p>Stefan:</p>
+<pre>
+Search Text with Regular Expressions
+https://docs.microsoft.com/en-us/sql/relational-databases/scripting/search-text-with-regular-expressions?view=sql-server-2017
+</pre>
+<p>Ralf: ODATA-1190 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1190 as proposed. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1190 is RESOLVED as proposed</p>
+
+<h4 id="5.3.3">5.3.3 <a href="https://issues.oasis-open.org/browse/ODATA-1208" rel="noopener noreferrer" target="_blank">ODATA-1208</a> - Specify the finest possible granularity for Duration</h4>
+<p>Ralf: Description</p>
+<pre>
+Edm.Duration allows to expressing via the Precision facet which number of decimal places can be stored/sent.
+
+We have applications which don't even support second granularity for durations and only can store durations in days, 
+hours, or minutes (all three variants exist).
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+Two possible solutions:
+
+Extend Precision for Edm.Duration to allow negative values in V4.01 CSDL documents: 
+-1 meaning minute granularity, -2 hour granularity, and -3 day granularity.
+Add a Measures term DurationGranularity with allowed values "days", "hours", and "minutes". 
+Absence of the annotation means "seconds with sub-seconds according to Precision".
+</pre>
+<p>Mike: Microsoft can always store at least seconds</p>
+<p>Hubert: can also store at least seconds
+<p>Stefan: IoT experience indicates that it is valuable to have this information</p>
+<p>Ralf: ODATA-1208 is OPEN</p>
+<p>Mike, Stefan, and Matt: In favor of annotation (second option proposed)</p>
+<p>Hubert and Ralf: either</p>
+<p><b>Stefan</b>: I <b>move</b> to resolve ODATA-1208 as proposed picking the annotation i.e. the above second option (updated proposal). <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1208 is RESOLVED with the annotation proposal</p>
+
+<h4 id="5.3.4">5.3.4 <a href="https://issues.oasis-open.org/browse/ODATA-1203" rel="noopener noreferrer" target="_blank">ODATA-1203</a> - Allow numeric indexes in Path constructs within annotations</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Path expressions allow index segments after path segments that identify a collection. 
+The index is zero-based and MUST be an integer literal. 
+Negative integers count from the end of the collection, with -1 representing the last item in the collection.
+
+This key syntax can only be used in Path expressions as only these refer to instance values.
+
+It cannot be used in expressions for model references, i.e. PropertyPath, NavigationPropertyPath, AnnotationPath, 
+and their abstract supertypes AnyPropertyPath and AnyPath.
+</pre>
+<p>Mike: </p>
+<pre>
+restrict to collections of non-entities
+we did this in Protocol: indexing only for collection of primitive or complex
+</pre>
+<p>Ralf: Updated proposal:</p>
+<pre>
+Path expressions allow index segments after path segments that identify an ordered collection of primitive or complex types.
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1203 as proposed. <b>Matt</b> seconds.</p>
+<p>Ralf: ODATA-1203 is RESOLVED as proposed</p>
+
+<h2 id="6">6. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday September 20, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Face-to-Face Thursday &amp; Friday September 27 &amp; 28, 2018 during 9-17 am PDT &amp; 9-15 PDT (18:00-02:00 CEST &amp; 18:00-00:00 CEST)
+</pre>
+<p>Mike: Suggests to discuss next week what exactly to put on the face to face agenda</p>
+<p>Ralf: ... and also allocated timeboxes for these</p>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
