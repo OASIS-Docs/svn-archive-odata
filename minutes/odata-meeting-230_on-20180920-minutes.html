@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #230 Thursday September 20, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='91257477acfaf8b0cd33703d5eef3f7030782e3ff6a0713aafa15bd03c556ccaac1436a43238fbb96a6b1128cc20915cb78278e136356a61b6916f8242206494' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #230 Thursday September 20, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-09-20 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46274">normative attendance sheet for this meeting (event_id=46274)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<pre>
+Ralf: Rediscuss https://issues.oasis-open.org/browse/ODATA-1178
+Hubert: discuss ODATA-868 Describe HTTP encoding for streamed requests and responses
+Mike: discuss ODATA-1228 Support non-batch mechanism for long URLs
+Gerald: discuss ODATA-1225 Correct example 68
+Ralf: Do these as 5.a
+</pre>
+<p>Agenda is approved with these changes.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from September 13, 2018 TC meeting #229</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63923/odata-meeting-229_on-20180913-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63923/odata-meeting-229_on-20180913-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Hubert: shift to 2018-12-06</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Nothing noted</p> 
+
+<h2 id="5">5. Agenda F2F</h2>
+<pre>
+a. Tuesday September 25, 2018, 09:00-18:00 PDT  Pre-Meeting
+  i.  09:00-13:00 Craft proposals for Vocabulary issues (Mike, Ralf)
+    1. Capabilities
+    2. Improved OpenAPI mapping
+  ii. 14:00-18:00 Data Aggregation (Gerald, Hubert)
+    1. Ratios
+    2. Odds and ends
+    3. Recursive Hierarchies
+b. Wednesday September 26, 2018, 09:00-18:00 PDT  Pre-Meeting
+  i.  09:00-13:00 Craft proposals for V4.01 issues (all)
+    1. ETags
+    2. Deep Update
+    3. Odds and ends
+  ii. 14:00-18:00 Fun Stuff
+    1. Compact JSON (Hubert)
+    2. REST-EZ (Mike)
+c. Thursday September 27, 2018, 09:00-17:00 PDT  Face-to-Face, Building 41, Conference Room 64 
+  i.  09:00-12:30 Resolve V4.01 issues
+  ii. 13:30-17:00 Resolve Vocabulary issues
+d. Friday September 28, 2018, 09:00-15:00 PDT  Face-to-Face, Building 41, Conference Room 64
+  i.  09:00-12:00 Data Aggregation
+  ii. 13:00-15:00 Misc & Wrap-Up
+</pre>
+<p>Mark: will attend the pre-meeting!</p>
+<p>Ralf: Most participants could extend the Friday afternoon slot in case we need more time</p>
+<p>Mike: conference rooms not yet confirmed, check Tuesday for which building we will be in that day </p>
+<p>Hubert: will meet Ralf and Gerald at the airport on Monday</p>
+
+<h2 id="6">6. Issues</h2>
+
+<h3 id="6.1">6.1 Re-Discussion</h3>
+<h4 id="6.1.1">6.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1178" rel="noopener noreferrer" target="_blank">ODATA-1178</a> - External targeting for action/function overloads</h4>
+<p>Ralf: </p>
+<pre>
+Allow external targeting of individual action/function overload with syntax similar to action/function advertisement 
+in JSON data by optionally appending the overload signature to the action/function name.
+
+The signature consists of parentheses containing a comma-separated list starting with the qualified name of 
+the binding parameter type, and for functions followed by the unordered names of the non-binding parameters. 
+This uniquely identifies a single overload.
+
+For unbound functions, this would just be the unordered list of parameter names.
+
+Examples:
+
+MySchema.MyAction(MySchema.BindingParameterType)
+MySchema.MyFunction(MySchema.BindingParameterType,FirstNonBindingParameter,SecondNonBindingParameter)
+</pre>
+<p>Ralf: </p>
+<pre>
+MySchema.MyFunction(MySchema.BindingParameterType,First.NonBindingParameterType,Second.NonBindingParameterType)
+E.g. My.Function(Some.Person,Edm.String,Edm.Int32)
+</pre>
+<p>Mike: </p>
+<pre>
+initially we only had the restriction on the unordered set of parameter names, which is why this is used in JSON Format
+the second restriction on ordered list of parameter types was added later to simplify mapping to programming languages
+when adding it we thought we might relax it later, which we can't if we use it now for targeting
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to amend the proposal for ODATA-1178 to use the ordered list of parameter types as the target suffix for function overloads</p>
+<p>Ralf: Two changes: ordered list, and type names instead of parameter names, which makes the target unique and deterministic</p>
+<p><b>George</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<h4 id="6.1.2">6.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-868" rel="noopener noreferrer" target="_blank">ODATA-868</a> - Describe HTTP encoding for streamed requests and responses</h4>
+<p>Ralf: </p>
+<pre>
+],"@error":{}
+</pre>
+<p>Ralf: Discussion on whether to try injecting information on the error or just leave the JSON response incomplete</p>
+<p>Mike: if we want to inject error information we should use the @Core.Messages instance annotation</p>
+<p>Hubert to check with experts on how to do this</p>
+<p>Ralf: Postponed to F2F</p>
+
+<h4 id="6.1.3">6.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1228" rel="noopener noreferrer" target="_blank">ODATA-1228</a> - Support non-batch mechanism for long URLs</h4>
+<p>Hubert: </p>
+<pre>
+overly long $filter expressions can also happen with POST, PUT, PATCH to shape the response, in which case we already have a body
+</pre>
+<p>Ralf: </p>
+<pre>
+Discussion on using "mini-batch" format with a single request object
+Problem: would need to parse complete body go get at the (overlong) query options
+</pre>
+<p>Mike: are query strings with POST, PATCH, PUT really overly long? Usually no $filter</p>
+<p>Hubert: action with complicated return structure with $select, $expand, and nested $filter within them</p>
+<p>Mike: trying to get POST, PATCH, PUT in makes this at least as complicated as $batch</p>
+<p>Mike to craft an updated proposal for the F2F</p>
+
+
+<h4 id="6.1.4">6.1.4 <a href="https://issues.oasis-open.org/browse/ODATA-1225" rel="noopener noreferrer" target="_blank">ODATA-1225</a> - Correct example 68</h4>
+<p>Ralf: Description</p>
+<pre>
+The result of example 68 does not match the description of the model function applied in the request. 
+The function is supposed to return an extra entity with a single property holding the aggregated value of all entities not considered.
+
+In the shown response, these entities contain also a property Product/Name = "**Other**", which is unexpected.
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+Replace with this response:
+
+{
+  "@odata.context": "$metadata#Sales(Customer(Country),Product(Name),Total)",
+  "value": [
+    { "@odata.id": null, "Customer": { "Country": "Netherlands" },
+      "Product": { "Name": "Paper" }, "Total": 3 },
+    { "@odata.id": null, "Customer": { "Country": "Netherlands" },
+      "Total":  2 },
+    { "@odata.id": null, "Customer": { "Country": "USA" },
+      "Product": { "Name": "Coffee" }, "Total": 12 },
+    { "@odata.id": null, "Customer": { "Country": "USA" },
+      "Total": 5 }
+  ]
+}
+</pre>
+<p>Gerald: </p>
+<pre>
+GET ~/Sales?$apply=groupby((Customer/Country,Product/Name),
+                         aggregate(Amount with sum as Total))
+                  /groupby((Customer/Country),
+                           Self.TopCountAndBalance(Count=1,Property='Total'))
+{
+  "@odata.context": "$metadata#Sales(Customer(Country),Product(Name),Total)",
+  "value": [
+    { "@odata.id": null, "Customer": { "Country": "Netherlands" },
+      "Product": { "Name": "Paper" }, "Total":  3 },
+    { "@odata.id": null, "Customer": { "Country": "Netherlands" },
+      "Product": { "Name": "**Other**" }, "Total":  2 },
+    { "@odata.id": null, "Customer": { "Country": "USA" },
+      "Product": { "Name": "Coffee" }, "Total": 12 },
+    { "@odata.id": null, "Customer": { "Country": "USA" },
+      "Product": { "Name": "**Other**" }, "Total":  5 }
+  ]
+}
+</pre>
+<p>Gerald: </p>
+<pre>
+The function takes the name of a numeric property as a parameter, retains those entities that topcount also would retain, 
+and replaces the remaining entities by a single aggregated entity, where only the numeric property has a defined value being 
+the aggregated value over those remaining entities:
+</pre>
+<p>Ralf: ODATA-1225 is OPEN</p>
+<p><b>Gerald</b>: I <b>move</b> to resolve ODATA-1225 as proposed. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1225 is RESOLVED as proposed</p>
+
+<h3 id="6.2">6.2 V4.01: NEW or OPEN</h3>
+<h4 id="6.2.1">6.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1202" rel="noopener noreferrer" target="_blank">ODATA-1202</a> - Deep update with nested delta items should allow Core.ContentID</h4>
+<p>Ralf: ODATA-1202 is OPEN</p>
+<p><b>Matt</b>: I <b>move</b> to resolve ODATA-1202 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1202 is RESOLVED as proposed</p>
+
+<h4 id="6.2.2">6.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1180" rel="noopener noreferrer" target="_blank">ODATA-1180</a> - Cast between enumeration types and integer types</h4>
+<p>Ralf: </p>
+<pre>
+Point out that this doesn't allow comparison between members of different enumeration types
+</pre>
+<p><b>Stefan</b>: I <b>move</b> to resolve ODATA-1180 as proposed as amended that this casting doesn't allow comparison between members of different enumeration types.</p>
+<p>Mike: enums are so fraught with issues that we should defer this to the F2F</p>
+<p><b>Stefan</b>: I <b>move</b> to defer ODATA-1180 to face to face. <b>Mike</b> seconds.</p>
+<p>Motion carries, issue processing deferred to face to face meeting</p>
+
+<h2 id="7">7. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Face-to-Face Thursday &amp; Friday September 27 &amp; 28, 2018 during 9-17 am PDT &amp; 9-15 PDT (18:00-02:00 CEST &amp; 18:00-00:00 CEST)
+Thursday October 04, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+<p>Ralf: Attendants for Tuesday</p>
+<pre>
+Hubert, Gerald, Mike, Ralf
+</pre>
+<p>Ralf: See you all next week!</p>
+
+<h2 id="8">8. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
