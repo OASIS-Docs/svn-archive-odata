@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #231 F2F Thursday/Friday September 27/28, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='d6aef7e049fa520da8acb7f00bfb4f05b0c7513205ef043e066fd76da6fc5a3d6056fa3a927ec04ed66bfbe4e25045312007fa6700cd56caa60b79fce3dafaa0' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #231 F2F Thursday/Friday September 27/28, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-09-27 and 2018-09-28
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=47648">normative attendance sheet for this meeting (event_id=47648)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Agenda approved unchanged as published.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from September 20, 2018 TC meeting #230</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/63957/odata-meeting-230_on-20180920-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/63957/odata-meeting-230_on-20180920-minutes.html</a></p>
+<p>Minutes approved unchanged as published.</p>
+
+
+<h2 id="4">4. Issues</h2>
+
+<h3 id="4.1">4.1 V4.01: NEW or OPEN</h3>
+<h4 id="4.1.1">4.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-868" rel="noopener noreferrer" target="_blank">ODATA-868</a> - escribe HTTP encoding for streamed requests and responses</h4>
+<p>Hubert: I <b>move</b> to resolve ODATA-868 as proposed. George seconds.</p>
+<p>Ralf: ODATA-868 is RESOLVED as proposed</p>
+
+<h4 id="4.1.2">4.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1231" rel="noopener noreferrer" target="_blank">ODATA-1231</a> - Remove $Kind for entity container children</h4>
+<p>Ralf: ODATA-1231 is OPEN</p>
+
+<p>Mike: I <b>move</b> to resolve ODATA-1231 as proposed. Hubert seconds.</p>
+<p>Ralf: ODATA-1231 is RESOLVED as proposed</p>
+
+<p>Ralf: Side-discussion on chat tool</p>
+<p>Ralf: George proposes to use Skype chat feature in the future</p>
+<p>Ralf: @Stefan: would that work for you, too?</p>
+<p>Update after the meeting: Stefan sent feedback via mail</p>
+
+<p>George: does this bring us closer or further from having entity sets and singletons be nav props on "entity container" (entity container as a singleton)</p>
+<p>Mikeusing $Type and $Collection is more consistent with nav props.  Nav props also currently use $NavigationProperty. We could get rid of that if we were able to differentiate a property as being property or nav prop based on the type (entity or primitive/complex).</p>
+<p>MikeCurrent model is more explicit; what is part of the object and what is related.</p>
+
+<h4 id="4.1.3">4.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1221" rel="noopener noreferrer" target="_blank">ODATA-1221</a> - Apply, as much as possible, our JSON Format to our annotations as well</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Use same representation for constant expressions as for primitive values in JSON format, i.e. no object wrapper such as
+
+"@some.binary.term":{"$Binary":"..." }
+
+Instead use the plain value: 
+
+"@some.binary.term":"..."
+
+This puts some burden on clients to "know" or look up the term definition to determine the actual type of a JSON string value,
+but that has to be done for JSON data responses anyway.
+
+Call out that this may require out-of-band knowledge for terms of type Collection(Edm.PrimitiveType).
+
+Same argument applies to model element path expressions: here the client knows from the term definition that 
+the value is a model element path or one of its concreter sub-types, so the value can simply be a string 
+containing the path without object wrapper:
+
+"NonExpandableProperties":["Customer","Country"]
+
+Instance path expressions still need the object wrapper to distinguish them from actual string values:
+
+"@Core.Description":{"$Path","CompanyName"}
+</pre>
+<p>Hubert: most visible PRO is that representation of "record expressions" with constant property values in CSDL JSON is then identical to representation of structured type instances in JSON Format</p>
+<p>Mike: likes aligning CDSL JSON and JSON Format</p>
+<p>Ralf: is concerned about the additional effort for clients to extract the same information from metadata: after this alignment clients need to read/know the term definitions. This affects startup time of UI applications and is critical</p>
+<p>Mike: I <b>move</b> we resolve ODATA-1221 as proposed. Mark seconds.</p>
+<p>Ralf: ODATA-1221 is RESOLVED as proposed</p>
+<p>Ralf: This affects the resolution of ODATA-1170</p>
+<p>Hubert <b>moves</b> to reopen ODATA-1170, Gerald seconds.</p>
+<p>Ralf: ODATA-1170 is OPEN again</p>
+<p>Ralf: </p>
+<pre>
+Amended proposal is to use the same mechanism as in JSON Format for data: annotate the enum "property" with @odata.type:
+
+"@com.odata.v4.technical.scenario.TermEnum@odata.type": "#Namespace1_Alias.ENString",
+"@com.odata.v4.technical.scenario.TermEnum": "String1,String3"
+</pre>
+<p>Hubert: servers are allowed to do this</p>
+<p>Ralf: do we need a mechanism for clients to request this?</p>
+<p>George: servers MAY use a preference</p>
+<p>Ralf: Prefer:include-annotations=odata.type</p>
+<p>Mike: odata.type is format-specific control information, it is not an annotation</p>
+<p>Ralf: could use format parameter odata.metadata=full as in JSON Format</p>
+<p>Hubert: specify now that this format parameter is allowed.</p>
+<p>Ralf: </p>
+<pre>
+This currently only means @odata.type for constant annotation values
+For none: never
+For minimal: only for terms/properties of type Edm.PrimitiveType
+--> only if value is not Boolean, String, or Double
+For full: for all primitive values that are not Boolean, String, or Double
+</pre>
+<p>Ralf: Side note: </p>
+<pre>
+we need @odata.type also for Record expressions if there are derived types and the record is not of the declared type. This is currently missing
+</pre>
+<p>Hubert: I <b>move</b> to resolve ODATA-1170 as per the amended proposal. Mike seconds.</p>
+<p>Ralf: ODATA-1170 is RESOLVED with the amended proposal</p>
+
+<h4 id="4.1.4">4.1.4 <a href="https://issues.oasis-open.org/browse/ODATA-1230" rel="noopener noreferrer" target="_blank">ODATA-1230</a> - $filter(...) and $search(...) segments in paths and expressions</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Add /$filter(...) segment that can be used in commonExpr after a collection-valued navigation property
+
+Change syntax of /$filter path segment to also use parentheses instead of an = sign
+
+Prefer Nav/$filter(...)/$count to Nav/$count($filter=...), same for $search
+
+Support expression or parameter within parens.
+</pre>
+<p>Ralf: </p>
+<pre>
+This came up as a better way for data aggregation than the current expand() transformation
+replace /expand(bla,6lt;filter>)/&lt;do something> with compute(bla/$filter(&lt;filter>) as f_bla)/&lt;do something with f_bla>
+</pre>
+<p>Mike: /$count($filter=...) is easier to implement than a generic /$filter(...) segment that can then be composed with /$count</p>
+<p>Mike: existing syntax was inspired by $expand=NavProp($filter=...)</p>
+<p>Ralf: ODATA-1230 is OPEN</p>
+<p>Ralf: Gerald to open an issue for removing expand() transformation</p>
+<p>Hubert: I <b>move</b> to resolve ODATA-1230 as proposed. Mike seconds.</p>
+<p>Ralf: ODATA-1230 is RESOLVED as proposed</p>
+
+<h4 id="4.1.5">4.1.5 <a href="https://issues.oasis-open.org/browse/ODATA-1228" rel="noopener noreferrer" target="_blank">ODATA-1228</a> - Support non-batch mechanism for long URLs</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Define a /$query segment that can be appended to a resource. Clients make POST requests to this endpoint, with no query options specified, 
+and a content-type of text/plain. The body of the request is a string following the syntax rules of the query portion of the URL, 
+using the same percent-encoding rules.
+
+Open a new issue to track defining an application/json representation of the payload that could include structured representations 
+of things like $filter, $expand, $select, etc.
+</pre>
+<p>Mike: is by definition a GET request</p>
+<p>Ralf: </p>
+<pre>
+Use cases: overlong $filter, overlong $select, overlong list of function parameters
+Could later extend this to other verbs, e.g. by using the X-HTTP-Method header to specify a verb other than GET.
+</pre>
+<p>Ramesh: https://stackoverflow.com/questions/4526273/what-does-enctype-multipart-form-data-mean/28380690#28380690</p>
+<p>Ralf: We use content-type text/plain instead of application/x-www-form-urlencoded because we do not want to pass multiple "form" parameters and only want to transport the plain-text query part.</p>
+<p>Mike: Note: application/x-www-form-urlencoded claims to be a desirable format for query strings, but it requires encoding spaces as "+", which we do not want to do.</p>
+<p>Ralf: </p>
+<pre>
+We expect only one line of text containing the percent-encoded query part, optionally followed by whitespace or CRLF
+only optionally CRLF as trailing whitespace is already covered by the ABNF of our query options
+</pre>
+<p>Ralf: ODATA-1228 is OPEN</p>
+<p>Mike: I <b>move</b> we resolve ODATA-1228 as proposed. Matt seconds.</p>
+<p>Ralf: ODATA-1228 is RESOLVED as proposed</p>
+
+<h4 id="4.1.6">4.1.6 <a href="https://issues.oasis-open.org/browse/ODATA-1224" rel="noopener noreferrer" target="_blank">ODATA-1224</a> - Make [OData-]EntityId header optional if the same as Location header</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Make the [OData-]EntityId header optional if it has the same value then the Location header.
+</pre>
+<p>Ralf: ODATA-1224 is OPEN</p>
+<p>Mike: We could have done this in 4.0, with some impact on the client (they would have to look at the entity-id and, if missing, the location header).  At this point, a service would either have to always return it anyway (in order to support 4.0) or add logic to omit only for 4.01. From a client perspective, it is one more thing that a client would have to be aware of moving from 4.0 to 4.01, which (at this point) is of dubious value.</p>
+<p>Hubert: I <b>move</b> to close ODATA-1224 without action. Mike seconds.</p>
+<p>Ralf: ODATA-1224 is CLOSED without action</p>
+
+
+<h4 id="4.1.7">4.1.7 <a href="https://issues.oasis-open.org/browse/ODATA-1232" rel="noopener noreferrer" target="_blank">ODATA-1232</a> - Support Union types</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Define an annotation that restricts the set of derived types for a given property/navprop/instance/parameter. 
+Note that types further derived from the specified types are allowed.
+
+&lt;Term Name="RestrictedTypes" Type="Collection(Edm.String)" AppliesTo="EntitySet Singleton Property NavigationProperty Function Action Parameter">
+  &lt;Annotation Term="Description" String="The type of the annotated element is restricted to be one of the specified derived types (or their descendents)"/>
+&lt;/Term>
+</pre>
+<p>Ralf: seems to have the same purpose as</p>
+<pre>
+&lt;Term Name="DerivedTypeConstraint" Type="Collection(Core.QualifiedTypeName)" AppliesTo="Property TypeDefinition">
+  &lt;Annotation Term="Core.Description" String="Values are restricted to types derived from the declared type and listed in this collection" />
+  &lt;Annotation Term="Core.LongDescription"
+    String="Types listed in this collection that are not derived form the declared type of the annotated model element are ignored" />
+&lt;/Term>
+</pre>
+<p>Ralf: Need to extend AppliesTo list</p>
+<p>Ralf: ODATA-1232 is OPEN</p>
+<p>Hubert: change proposal to update the existing term Validation.DerivedTypeConstraint</p>
+<p>Ralf: Extend AppliesTo list</p>
+<p>Ralf: Explicitly state that types derived from the "allowed" types are also fine</p>
+<p>Mike: Updated proposal:</p>
+<pre>
+DerivedTypeConstraint already exists, just nee to extend its use and clarify:
+
+Proposal:
+
+1) Add "EntitySet, Singleton, NavigationProperty, Function, Action, and Parameter to AppliesTo.
+2) Clarify in the description that types derived from allowed types are also allowed
+</pre>
+<p>Hubert: I <b>move</b> to resolve ODATA-1232 as proposed. Mike seconds.</p>
+<p>Ralf: ODATA-1232 is RESOLVED as proposed</p>
+
+<h4 id="4.1.8">4.1.8 <a href="https://issues.oasis-open.org/browse/ODATA-1223" rel="noopener noreferrer" target="_blank">ODATA-1223</a> - Add OData- prefix back to Entity-Id and Isolation headers</h4>
+<p>Ralf: ODATA-1223 is OPEN</p>
+<p>Mike: do it for entity-id.</p>
+<p>Mike: don't do it for Isolation, instead come up with a list of more possible values</p>
+<p>Hubert: would that be a generic header or something rather specific to services backed by a database?</p>
+<p>Matt: https://en.wikipedia.org/wiki/Isolation_(database_systems)</p>
+<p>Matt: https://en.wikipedia.org/wiki/Snapshot_isolation</p>
+<p>Mike: So, for Isolation, we would define: Serializable, RepeatableRead, ReadCommitted, ReadUncommitted, and Snapshot.</p>
+<p>Ralf: Mike to create separate issue for Isolation</p>
+<p>Ralf: Limit ODATA-1223 to just Entity-Id</p>
+
+<p>Mark: I <b>move</b> to resolve OData-1223 as proposed. Hubert seconds.</p>
+<p>Ralf: ODATA-1223 is RESOLVED with the amended proposal</p>
+
+<h4 id="4.1.9">4.1.9 <a href="https://issues.oasis-open.org/browse/ODATA-1233" rel="noopener noreferrer" target="_blank">ODATA-1233</a> - Add (but don't support) ANSI/ISO isolation levels to registered Isolation header</h4>
+<p>Ralf: ODATA-1233 is OPEN</p>
+
+<p>Mike: I move we resolve ODATA-1233 as proposed. Mark seconds.</p>
+<p>Ralf: ODATA-1233 is RESOLVED as proposed</p>
+
+<h4 id="4.1.10">4.1.10 <a href="https://issues.oasis-open.org/browse/ODATA-1188" rel="noopener noreferrer" target="_blank">ODATA-1188</a> - Allow using instance annotations in $select and $expand</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Allow using instance annotations of type (collection of) primitive or complex in $select and instance annotations 
+of type (collection of) entity in $expand.
+
+Example
+
+GET Stuff?$select=@Core.Messages($top=5)
+
+Services can signal this capability to clients with the tagging term Capabilities.AnnotationValuesInQuerySupported.
+ 
+&lt;Term Name="AnnotationValuesInQuerySupported" Type="Core.Tag" DefaultValue="True"
+      AppliesTo="EntityContainer">
+   &lt;Annotation Term="Core.Description" 
+                String="Supports annotation values within system query options" />
+&lt;/Term>
+</pre>
+
+<p>Ralf: ODATA-1188 is OPEN</p>
+<p>Ralf: Point out that "annotations" does not include control information</p>
+<p>Hubert: I <b>move</b> to resolve ODATA-1188 as proposed. Mark seconds.</p>
+<p>Ralf: ODATA-1188 is RESOLVED as proposed</p>
+
+<h4 id="4.1.11">4.1.11 <a href="https://issues.oasis-open.org/browse/ODATA-1180" rel="noopener noreferrer" target="_blank">ODATA-1180</a> - Cast between enumeration types and integer types</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Casting between enumeration types and integer types (of sufficient width) is possible based on the numeric value.
+
+This cast MUST be explicit, using the cast() function in URLs or the cast expression in CSDL.
+
+Call this out in URL Conventions, section 5.1.1.10.1 cast.
+</pre>
+<p>Mike: George and Mike aren't fond of this, and would never want anyone to do it, but won't block if others have scenarios.</p>
+<p>Mike: Also, support needs to be optional.</p>
+<p>Mike: Preferred wording: Services MAY support casting enumeration members to the underlying *numeric* values using the explicit cast function.</p>
+<p>Ralf: I <b>move</b> to resolve ODATA-1180 with the amended proposal. Ramesh seconds.</p>
+<p>Ralf: ODATA-1180 is RESOLVED as proposed</p>
+
+<h4 id="4.1.12">4.1.12 <a href="https://issues.oasis-open.org/browse/ODATA-1171" rel="noopener noreferrer" target="_blank">ODATA-1171</a> - Consider using matrix parameters for filter segments</h4>
+<p>Mike: There doesn't seem to be much support for matrix parameters in the industry.  The syntax is not significantly different that the original proposed syntax.</p>
+
+<p>Mike: I <b>move</b> to close ODATA-1171 with no action. Ralf seconds.</p>
+<p>Ralf: ODATA-1171 is CLOSED without action</p>
+
+<h4 id="4.1.13">4.1.13 <a href="https://issues.oasis-open.org/browse/ODATA-1183" rel="noopener noreferrer" target="_blank">ODATA-1183</a> - Allow Singletons to be null</h4>
+<p>Mike: Question: what should a service return in a 4.0 client for a null singleton?</p>
+<p>Mike: Options: 404, 501, or an object that contains only a contextUrl</p>
+
+<p>Hubert: I <b>move</b> to resolve ODATA-1183 as per the amended proposal. Mark seconds.</p>
+<p>Ralf: ODATA-1183 is RESOLVED as proposed</p>
+
+<h4 id="4.1.14">4.1.14 <a href="https://issues.oasis-open.org/browse/ODATA-1198" rel="noopener noreferrer" target="_blank">ODATA-1198</a> - ETag handling deviations from RFC7232 are avoidable if we consider two kinds of ETag (ETag in response header and ETag in response payload)</h4>
+<p>Ralf: ODATA-1198 is OPEN</p>
+<p>Ralf: We had a lengthy discussion in the pre-meeting, see proposal sketch in <a href="https://issues.oasis-open.org/browse/ODATA-1198" rel="noopener noreferrer" target="_blank">ODATA-1198</a></p>
+<p>Mike will work out a proposal</p>
+<p>Ralf: Defer issue until then</p>
+
+<h4 id="4.1.15">4.1.15 <a href="https://issues.oasis-open.org/browse/ODATA-1168" rel="noopener noreferrer" target="_blank">ODATA-1168</a> - Clarify the use of ETags for Avoiding Update Conflicts</h4>
+<p>Ralf: Proposal exists, to be processed together with ODATA-1198</p>
+<p>Hubert will open issue to allow @etag control information for collections</p>
+<p>Ralf noticed inconsistency in JSON Format 4.5.10 Control Information: etag (odata.etag). Last paragraph states that @etag is ignored in request bodies, this contradicts "patch to entity set".</p>
+
+<h4 id="4.1.16">4.1.16 <a href="https://issues.oasis-open.org/browse/ODATA-1148" rel="noopener noreferrer" target="_blank">ODATA-1148</a> - PATCH with nested nav props should not remove omitted resources</h4>
+<p><b>Ralf</b>: I <b>move</b> to close ODATA-1148 without action. <b>Ted</b> seconds.</p>
+<p>Ralf: ODATA-1148 is CLOSED without action</p>
+
+<h4 id="4.1.17">4.1.17 <a href="https://issues.oasis-open.org/browse/ODATA-1141" rel="noopener noreferrer" target="_blank">ODATA-1141</a> - Upsert: clarify upsert along nullable single-valued navigation path</h4>
+<p>Mike: for server-generated keys the differentiation between "specify key" and "do not specify key" is odd</p>
+<p>George: should we differentiate between PUT and PATCH?</p>
+<p>Ralf: PUT seems straight-forward because all desired property values in the after-image are specified, so we can assign meaning to "not specify key"</p>
+<p>Mike: concern is same for client-generated keys.  having different create and replace versus update behavior depending on whether the key/id values were provided seems weird from REST.</p>
+<p>Ralf: PATCH is trickier as here only those properties are specified whose values are desired to change, and changing the (related) key if the key is NOT specified is odd.</p>
+<p>Ralf: Deep Update also does not specify behavior for single-valued navigation properties, needs to be changed according to how we resolve this issue</p>
+<p>Ralf: Deep Update: if a nested entity exists but is not yet related, it is first related and then updated.</p>
+<p>Ralf: This has to go into 11.4.3.1 Update Related Entities When Updating an Entity, paragraph 5</p>
+<p>Mike: </p>
+<pre>
+if a single-valued relationship changes, a delta response would contain the newly related entity, including its key.
+it would be nice if sending such a message to a server would result in changing the relationship
+for PATCH it seems ok to have this behavior
+for PUT is a little weird
+</pre>
+<p>George: someone needs to write this up before we decide</p>
+<p>Mike volunteers to write it up</p>
+<p>Ralf: would be fine if we only define this behavior for PATCH</p>
+<p>George: reserve PUT for later until we have a better feel for it</p>
+<p>Ralf: </p>
+<pre>
+Single-valued nullable containment navigation property
+nothing exists: PUT creates and relates
+something exists: PUT changes
+PUT also changes the key in this case because the key has no meaning here
+Single-valued nullable NON-containment
+nothing exists: PUT creates and relates
+something exists: ???
+Text for "Update an entity" states that key property values are ignored when updating an existing entity.
+This implies that you cannot relate a different entity via PATCH or PUT to a single-valued navigation property.
+Nullable singleton: PUT creates and relates, singleton is conceptionally a containment-navigation property because 
+that's the only address to reach the singleton.
+Single-valued nullable NON-containment
+something exists: update and ignore key properties, thus do not relate something different
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1141 as per the new, heavily debated, amended proposal;-! <b>George</b> seconds.</p>
+<p>Ralf: Just for the record: for non-containment a new entity can be created and related in one request via DEEP PATCH specifying just the single-valued navigation property with the to-be-created new entity</p>
+
+
+<h4 id="4.1.18">4.1.18 <a href="https://issues.oasis-open.org/browse/ODATA-1234" rel="noopener noreferrer" target="_blank">ODATA-1234</a> - Allow relative URLs in headers</h4>
+<p>Ralf: ODATA-1234 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1234 as proposed. <b>Matt</b> seconds.</p>
+<p>Ralf: ODATA-1234 is RESOLVED as proposed</p>
+
+<h4 id="4.1.19">4.1.19 <a href="https://issues.oasis-open.org/browse/ODATA-1114" rel="noopener noreferrer" target="_blank">ODATA-1114</a> - If-Then-Else in $batch requests</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Add an optional "if" member to request objects that allows specifying a condition for executing the request depending on 
+the outcome of preceding requests. 
+
+The value of "if" is a string containing a boolCommonExpr as in $filter that can reference preceding requests listed in "dependsOn". 
+It replaces the default condition of "all preceding requests listed in dependsOn have succeeded".
+
+Filter expression syntax is extended, additional expressions are
+
+$&lt;content-id>/$succeeded to check if the referenced request succeeded 
+$&lt;content-id>/$failed to check if the referenced request failed
+$&lt;content-id> to reference the response body
+$&lt;content-id>/&lt;path> to reference a part of the response body
+
+Define new property ConditionalRequestsSupported for Capabilities.BatchSupportType to advertise this new capability.
+
+If a service does not support "if" the conditional request MUST fail. If the conditional request is part of an atomicity group, 
+that group fails and is rolled back.
+</pre>
+<p>Ralf: ODATA-1114 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1114 as per the amended proposal. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1114 is RESOLVED as proposed</p>
+
+<h4 id="4.1.20">4.1.20 <a href="https://issues.oasis-open.org/browse/ODATA-1135" rel="noopener noreferrer" target="_blank">ODATA-1135</a> - Document use of JSON $schema</h4>
+<p>Ralf: Deferred</p>
+
+<h4 id="4.1.21">4.1.21 <a href="https://issues.oasis-open.org/browse/ODATA-1088" rel="noopener noreferrer" target="_blank">ODATA-1088</a> - Clarify effect of applying an Annotation to an element</h4>
+<p>Ralf: ODATA-1088 is OPEN</p>
+<p><b>George</b>: I <b>move</b> to approve ODATA-1088 as revised. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1088 is RESOLVED as proposed</p>
+
+<h4 id="4.1.22">4.1.22 <a href="https://issues.oasis-open.org/browse/ODATA-1064" rel="noopener noreferrer" target="_blank">ODATA-1064</a> - Add ability to annotate collections to return only count and NextLink</h4>
+<p>Ralf: Mike and George to discuss after the official meeting whether this solves the underlying problem</p>
+
+<h4 id="4.1.23">4.1.23 <a href="https://issues.oasis-open.org/browse/ODATA-1143" rel="noopener noreferrer" target="_blank">ODATA-1143</a> - Extend the Property metatype to allow a type that is an EntityType.</h4>
+<p>Ralf: what about navigation properties in such a "snapshot": can I $expand them?</p>
+<p>Mike: an entity as a value of a structured property actually is a complex type instance</p>
+<p>Ralf: </p>
+<pre>
+This means it's "key" does not have any meaning
+So you can e.g. have duplicates within a collection
+What about containment navigation properties? Are contained entities automatically part of the snapshot and behave like structural properties?
+</pre>
+<p>Mike: no. They are still containment navigation properties, just as on a complex type</p>
+<p>George: what about entity types in parameters?</p>
+<p>Mark: how about inheritance? Derive entity type from complex type and add a key, or derive complex type from entity type and thus remove the key</p>
+<p>Hubert: why not just use a containment navigation property, e.g. from a log entry to the thing to be logged. The contained entity is different by definition from the "original" entity.</p>
+<p>Ralf: ODATA-1143 is OPEN</p>
+<p><b>George</b>: I <b>move</b> to close OData-1143 without action. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1143 is CLOSED without action</p>
+
+<h4 id="4.1.24">4.1.24 <a href="https://issues.oasis-open.org/browse/ODATA-1187" rel="noopener noreferrer" target="_blank">ODATA-1187</a> - No way to bind nav prop on recursively nested (contained or complex) type</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+Clients can typically assume that binding a recursive navprop path binds recursively. 
+If we need to later, we can add an entityset/singleton annotation to say it doesn't.
+</pre>
+<p><b>Mike</b>: I <b>move</b> to resolve ODATA-1187 as proposed. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1187 is RESOLVED as proposed</p>
+
+<h4 id="4.1.25">4.1.25 <a href="https://issues.oasis-open.org/browse/ODATA-1191" rel="noopener noreferrer" target="_blank">ODATA-1191</a> - Make sure that all model elements are annotatable</h4>
+<p>Ralf: ODATA-1191 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to close ODATA-1191 without further action. <b>Ramesh</b> seconds.</p>
+<p>Ralf: ODATA-1191 is CLOSED without action</p>
+
+<h3 id="4.2">4.2 Vocabularies: V4.01-related issues</h3>
+<h4 id="4.2.1">4.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1227" rel="noopener noreferrer" target="_blank">ODATA-1227</a> - Improve description of filter expression restrictions</h4>
+<p>Ralf: ODATA-1227 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1227 as proposed. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1227 is RESOLVED as proposed</p>
+
+<h4 id="4.2.2">4.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1229" rel="noopener noreferrer" target="_blank">ODATA-1229</a> - Introduce LocalTime annotation to apply to string datatype</h4>
+<p>Ralf: ODATA-1229 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1229 as proposed. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1229 is RESOLVED as proposed</p>
+
+<h4 id="4.2.3">4.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1216" rel="noopener noreferrer" target="_blank">ODATA-1216</a> - Terms for POST/PATCH/PUT with system query options to shape response</h4>
+<p>Mike: for UpdateSupport we will also need FilterSupported and SearchSupported</p>
+<p>Ralf: And SortSupported and ComputeSupported</p>
+<p>Ralf: And NavigationSupport with similar structure</p>
+<p>Mike: could use same complex type for UpdateSupport and ActionSupport</p>
+<p>Ralf: Don't introduce new top-level terms, instead extend the existing XxxRestrictions. This then automatically extends the NavigationRestrictions.</p>
+<p>Ralf: Ralf to rework the proposal as stated above</p>
+
+<h4 id="4.2.4">4.2.4 <a href="https://issues.oasis-open.org/browse/ODATA-1176" rel="noopener noreferrer" target="_blank">ODATA-1176</a> - Capabilities: add new term SelectSupported</h4>
+<p>Ralf: Instead of boolean terms we should add structured terms that also reflect the added V4.01 capabilities with nested query options</p>
+<p>Ralf: Ralf to rework the proposal accordingly</p>
+
+<h4 id="4.2.5">4.2.5 <a href="https://issues.oasis-open.org/browse/ODATA-1005" rel="noopener noreferrer" target="_blank">ODATA-1005</a> - Make sure we have capabilities for all new 4.01 functionality</h4>
+<p>Nothing noted</p>
+
+<h4 id="4.2.6">4.2.6 <a href="https://issues.oasis-open.org/browse/ODATA-1005" rel="noopener noreferrer" target="_blank">ODATA-1005</a> - $filter(...) segments in paths and expressions</h4>
+<p>Ralf: ODATA-1230 has been reopened</p>
+<p><b>Mike</b>: I <b>move</b> we remove $search from ODATA-1230. <b>Ralf</b> seconds.</p>
+<p>Ralf: ODATA-1230 is RESOLVED with the amended proposal</p>
+<p>Mike: (it is dangerous to invoke a function or take other action on fuzzy values)</p>
+
+<h2 id="5">5. Next meetings</h2>
+<pre>
+Thursday October 04, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday October 11, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+<p>Ralf: Proposal: skip next week</p>
+<p>George and Mike to work on vocabulary issues offline</p>
+<p>Do not skip the meeting, just make it voluntary and not count towards voting eligibility, meaning no motions</p>
+
+<h2 id="6">6. AOB and wrap up</h2>
+<p>Ralf: No other business, the meeting is adjourned</p>
+
+</div>
+</body>
+</html>
