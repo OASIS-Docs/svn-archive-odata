@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #232 Thursday October 04, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='acddad25e4428a6d995dc651d939ca350996c823dd9387db70e5f94d2a90964dc1b58c74bd0c15fca22fd6894f7e6476147f468fb26f2aaa2fae3b98f73a2533' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #232 Thursday October 04, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-10-04 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46276">normative attendance sheet for this meeting (event_id=46276)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Agenda is approved unchanged as published.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from September 27/28, 2018 Face-to-Face Meeting #231</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64003/odata-meeting-231_on-20180927-and-20180928-minutes-f2f.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64003/odata-meeting-231_on-20180927-and-20180928-minutes-f2f.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Nothing noted</p> 
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 GitHub Pull Requests</h3>
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-xxx" rel="noopener noreferrer" target="_blank">ODATA-xxx</a> - ttt</h4>
+i.ODATA-1212: Validation.AllowedTerms - https://github.com/oasis-tcs/odata-vocabularies/pull/18
+<p>Ralf: Application of https://issues.oasis-open.org/browse/ODATA-1212</p>
+<pre>
+&lt;Annotations Target="C_PURCHASEORDER_FS_SRV.C_PurchaseOrderFsType">
+  &lt;Annotation Term="UI.Facets">
+    &lt;Collection>
+      &lt;Record Type="UI.CollectionFacet">
+        &lt;PropertyValue Property="Label" String="General Information"/>
+        &lt;PropertyValue Property="ID" String="GeneralInfo"/>
+        &lt;PropertyValue Property="Facets">
+          &lt;Collection>
+            &lt;Record Type="UI.ReferenceFacet">
+              &lt;Annotation Term="UI.IsSummary"/>
+              &lt;Annotation Term="UI.PartOfPreview"/>
+              &lt;PropertyValue Property="Label" String="Basic Data"/>
+              &lt;PropertyValue Property="ID" String="BasicData"/>
+              &lt;PropertyValue AnnotationPath="@UI.Identification" Property="Target"/>
+            &lt;/Record>
+            &lt;Record Type="UI.ReferenceFacet">
+              &lt;PropertyValue Property="Label" String="Delivery and Payment"/>
+              &lt;PropertyValue Property="ID" String="DelivAndPayment"/>
+              &lt;PropertyValue AnnotationPath="@UI.FieldGroup#DelivAndPayment" Property="Target"/>
+            &lt;/Record>
+            &lt;Record Type="UI.ReferenceFacet">
+              &lt;PropertyValue Property="Label" String="Recipient"/>
+              &lt;PropertyValue Property="ID" String="Recipient"/>
+              &lt;PropertyValue AnnotationPath="@UI.FieldGroup#Recipient" Property="Target"/>
+            &lt;/Record>
+          &lt;/Collection>
+        &lt;/PropertyValue>
+      &lt;/Record>
+      &lt;Record Type="UI.ReferenceFacet">
+        &lt;PropertyValue Property="Label" String="Items"/>
+        &lt;PropertyValue Property="ID" String="Items"/>
+        &lt;PropertyValue AnnotationPath="to_PurchaseOrderItem/@UI.LineItem" Property="Target"/>
+      &lt;/Record>
+      &lt;Record Type="UI.ReferenceFacet">
+        &lt;PropertyValue Property="Label" String="Purchase Requisition Items"/>
+        &lt;PropertyValue Property="ID" String="PurchReqItm"/>
+        &lt;PropertyValue AnnotationPath="to_PurReqItemByPurOrder/@UI.LineItem#PurchReqItemByPurOrder" Property="Target"/>
+      &lt;/Record>
+    &lt;/Collection>
+  &lt;/Annotation>
+</pre>
+<p>Ralf: Current definition:</p>
+<pre>
+&lt;ComplexType Name="ReferenceFacet" BaseType="UI.Facet">
+  &lt;Annotation Term="Core.Description" String="Facet that refers to a thing perspective, e.g. LineItem" />
+  &lt;Property Name="Target" Type="Edm.AnnotationPath" Nullable="false">
+    &lt;Annotation Term="Core.Description"
+      String="Referenced information: Communication.Contact, Communication.Address, or a term that is tagged with UI.ThingPerspective, e.g. UI.StatusInfo, UI.LineItem, UI.Identification, UI.FieldGroup, UI.Badge" />
+  &lt;/Property>
+&lt;/ComplexType>
+</pre>
+<p>Ralf: Would become:</p>
+<pre>
+&lt;ComplexType Name="ReferenceFacet" BaseType="UI.Facet">
+  &lt;Annotation Term="Core.Description" String="Facet that refers to a thing perspective, e.g. LineItem" />
+  &lt;Property Name="Target" Type="Edm.AnnotationPath" Nullable="false">
+    &lt;Annotation Term="Core.Description"
+      String="Referenced information: Communication.Contact, Communication.Address, or a term that is tagged with UI.ThingPerspective, e.g. UI.StatusInfo, UI.LineItem, UI.Identification, UI.FieldGroup, UI.Badge" />
+  &lt;/Property>
+&lt;/ComplexType>
+
+&lt;ComplexType Name="ReferenceFacet" BaseType="UI.Facet">
+  &lt;Annotation Term="Core.Description" String="Facet that refers to a thing perspective, e.g. LineItem" />
+  &lt;Property Name="Target" Type="Edm.AnnotationPath" Nullable="false">
+    &lt;Annotation Term="Core.Description">
+      &lt;Collection>
+        &lt;String>Communication.Contact&lt;/String>
+        ...
+      &lt;/Collection>
+    &lt;/Annotation>
+    &lt;Annotation Term="Core.Description"
+      String="Referenced information: Communication.Contact, Communication.Address, or a term that is tagged with UI.ThingPerspective, e.g. UI.StatusInfo, UI.LineItem, UI.Identification, UI.FieldGroup, UI.Badge" />
+  &lt;/Property>
+&lt;/ComplexType>
+
+&lt;ComplexType Name="ReferenceFacet" BaseType="UI.Facet">
+  &lt;Annotation Term="Core.Description" String="Facet that refers to a thing perspective, e.g. LineItem" />
+  &lt;Property Name="Target" Type="Edm.AnnotationPath" Nullable="false">
+    &lt;Annotation Term="Validation.AllowedTerms">
+      &lt;Collection>
+        &lt;String>Communication.Contact&lt;/String>
+        ...
+      &lt;/Collection>
+    &lt;/Annotation>
+    &lt;Annotation Term="Core.Description"
+      String="Referenced information: Communication.Contact, Communication.Address, or a term that is tagged with UI.ThingPerspective, e.g. UI.StatusInfo, UI.LineItem, UI.Identification, UI.FieldGroup, UI.Badge" />
+  &lt;/Property>
+&lt;/ComplexType>
+</pre>
+<p>Mike: Annotate a property or term of type AnnotationPath to restrict the terms that can be targeted by the path.</p>
+<p>Ralf: Ralf to update the pull request</p>
+<h4 id="5.1.2">5.1.2 Request TC GitHub Repository for ANTLR grammar for URL Conventions</h4>
+<pre>
+GitHub repository name: odata-antlr
+Maintainers
+  Hubert Heijkers, hubert-heijkers, hubert@heijkers.com
+  Stefan Hagen, sdrees, stefan@hagen.link
+  Mike Pizzo, mikepizzo, mikep@microsoft.com
+  Ralf Handl, ralfhandl, ralf.handl@sap.com
+Description: Supporting an ANTLR grammar for OData URLs
+Purpose statement: This repository contains an ANTLR-based grammar for OData Uniform Resource Identifiers. 
+Notes:
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to have the chair request the creation of the odata-antlr git repository with the above mentioned description. <b>George</b></p>.
+<p>Ralf: Motion passes, Ralf to request Github repo</p>
+
+<h3 id="5.2">5.2 NEW or OPEN</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1236" rel="noopener noreferrer" target="_blank">ODATA-1236</a> - What should be returned for inserted non-entity value?</h4>
+<p>Ralf: JSON PATCH format: https://tools.ietf.org/html/rfc6902</p>
+<p>Ralf: Example</p>
+<pre>
+   PATCH /my/data HTTP/1.1
+   Host: example.org
+   Content-Length: 326
+   Content-Type: application/json-patch+json
+   If-Match: "abc123"
+   [
+     { "op": "test", "path": "/a/b/c", "value": "foo" },
+     { "op": "remove", "path": "/a/b/c" },
+     { "op": "add", "path": "/a/b/c", "value": [ "foo", "bar" ] },
+     { "op": "replace", "path": "/a/b/c", "value": 42 },
+     { "op": "move", "from": "/a/b/c", "path": "/a/b/d" },
+     { "op": "copy", "from": "/a/b/d", "path": "/a/b/e" }
+   ]
+[17:43] Ralf Handl (SAP SE): A.2.  Adding an Array Element
+   An example target JSON document:
+
+   { "foo": [ "bar", "baz" ] }
+
+   A JSON Patch document:
+
+   [
+     { "op": "add", "path": "/foo/1", "value": "qux" }
+   ]
+
+   The resulting JSON document:
+
+   { "foo": [ "bar", "qux", "baz" ] }
+ </pre>
+<p>Ralf: would expect, if a response was returned, it would be the collection.</p>
+<p>Hubert: would expect, if a response was returned, it would be the added item.</p>
+<p>George: what if you do an POST to collection/$index?</p>
+<p>Mike: (mea culpa) $index is a query option: orderedCollection?$index=10</p>
+<p>Mike: consensus: we are (still) okay returning the updated collection.</p>
+<p>Mike: Updated proposal:</p>
+<pre>
+1) We shouldn't have different behavior for ordered versus non-ordered collections.
+2) Inserting into a non-entity collection (in general) isn't creating a resource, 
+   so 201 is not appropriate, which resolves the issue of the location and entity-id headers.
+3) By default, we should return 204, no content (and no body)
+4) If we support the return=representation header, we should return the updated collection.
+</pre>
+<p>Ralf: ODATA-1236 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1236 as per the amended proposal. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1236 is RESOLVED as proposed</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1237" rel="noopener noreferrer" target="_blank">ODATA-1237</a> - How to specify static result entity set for bound actions/functions?</h4>
+<p>Ralf: Description</p>
+<pre>
+Bound actions/functions that return a single entity or a collection of entities can specify the 
+entity set of the returned entities relative to the binding parameter via the EntitySetPath attribute.
+
+How to specify that the returned entities always belong to a statically known entity set that 
+cannot be reached via navigation from the binding parameter type?
+</pre>
+<p>Mike: </p>
+<pre>
+we intentionally constructed bound functions/actions this way to make the function/action definition 
+independent from the schema that defines the binding target
+also we nowhere have references from Schema children to an Entity Container
+extended path syntax for EntitySetPath would be restricted to V4.01 schemas to not break existing clients
+softer solution would be an annotation. It could also be used in V4 schemas because it can be ignored.
+My other concern would be that, if we allow an absolute path to an entityset for the entitysetpath, 
+that people will default to always specifying that entityset path even if the relative path exists.
+</pre>
+<p>Ralf: Example:</p>
+<pre>
+EntityType Name=Customer
+- NavigationProperty Name=to_Orders
+
+Function Name=OutstandingOrders
+- Binding Parameter Name=__in Type=s.Customer
+- EntitySetPath=__in/to_Orders
+</pre>
+<p>Mike: That works as long as to_Orders is contained or has a navigationpropertybinding.</p>
+<p>Ralf: ODATA-1237 is OPEN</p>
+<p>Ralf: Proposal</p>
+<pre>
+No action.
+
+We intentionally constructed bound functions/actions this way to make the function/action definition 
+independent from the schema that defines the binding target.
+
+Also we intentionally don't have references from Schema children to an Entity Container.
+
+Model designers are encourage to add navigation paths that allow them specifying an EntitySetPath.
+</pre>
+<p>Ralf: Corrected:</p>
+<pre>
+No action.
+
+We intentionally constructed bound functions/actions this way to make the function/action definition 
+independent of the schema that defines the binding target.
+
+Also we intentionally don't have references from Schema children to an Entity Container.
+
+Model designers are encouraged to add navigation paths that allow them specifying an EntitySetPath.
+</pre>
+<p><b>Mike</b>: I <b>move</b> we resolve ODATA-1237 with no action. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1237 is CLOSED without action</p>
+
+<h4 id="5.2.3">5.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1064" rel="noopener noreferrer" target="_blank">ODATA-1064</a> - Add ability to annotate collections to return only count and NextLink</h4>
+<p>Ralf: George and Mike to prepare examples and walk us through the proposal</p>
+<p>Mike: Discussion:</p>
+<pre>
+Control information and annotations are different metamodel concepts that happen to have 
+the same representation in the json payload.
+Protocol operations that target control information should be specific to control information, 
+and protocol operations that target annotations should be specific to things within the annotation metamodel concept.
+</pre>
+
+<h2 id="6">6. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday October 11, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday October 18, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
