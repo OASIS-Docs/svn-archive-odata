@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #233 Thursday October 11, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='b3fa10e8729ab0ed67e7c28c1888cab51ceae8f58e0869978c306a2084ce6169f93e1c40f6e649f9fe97f9beff4212aeb8dd66e6fc3bf9443d4464c9cecd2863' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #233 Thursday October 11, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-10-11 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46277">normative attendance sheet for this meeting (event_id=46277)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf:</p>
+<pre>
+New issue: ODATA-1241 - Extend in operator to allow comparison with multiple properties
+Hubert's leave of absence
+</pre>
+<p>Agenda is approved with the above changes.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from October 04 2018 Meeting #232</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64018/odata-meeting-232_on-20181004-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64018/odata-meeting-232_on-20181004-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Nothing noted</p> 
+
+<h2 id="5">5. Leave of absence for Hubert</h2>
+<p>Ralf: No objections, Hubert will be absent for 3 weeks starting October 15th</p>
+
+<h2 id="6">6. Issues</h2>
+
+<h3 id="6.1">6.1 sssss</h3>
+<h4 id="6.1.1">6.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1212" rel="noopener noreferrer" target="_blank">ODATA-1212</a> - pull request https://github.com/oasis-tcs/odata-vocabularies/pull/18</h4>
+<p>Ralf:</p>
+<pre>
+&lt;Term Name="AllowedTerms" Type="Collection(Core.QualifiedTermName)" AppliesTo="Term Property">
+  &lt;Annotation Term="Core.Description"
+    String="Annotate a property or term of type Edm.AnnotationPath to restrict the terms that can be targeted by the path." />
+  &lt;Annotation Term="Core.LongDescription"
+    String="Annotation path expressions assigned to the annotated term or property are intended to resolve to annotations with one of the listed terms. For forward compatibility, clients should be prepared for the annotation to reference terms besides those listed." />
+  &lt;Annotation Term="Core.RequiresType" String="Edm.AnnotationPath" />
+&lt;/Term>
+</pre>
+<p>Ralf: </p>
+<pre>
+Change description to "term or property of a structured term"
+Annotate a term of type Edm.AnnotationPath, or a property of type Edm.AnnotationPath 
+that is used within a structured term, to restrict the terms that can be targeted by the path.
+</pre>
+<p>Ralf: Example:</p>
+<pre>
+"RepresentAs":"@UI.LineItem#compact"
+Annotation path expressions are intended to resolve to annotations with one of the listed terms..
+Annotation path expressions are intended to end in a path segment with one of the listed terms...
+</pre>
+<p>Ralf: More verbose example:</p>
+<pre>
+"@UI.Visualization":{
+  "RepresentAs":"@UI.LineItem#compact",
+  ...
+}
+"@UI.LineItem#compact": {...},
+"@UI.LineItem#informative": {...},
+"@UI.Chart#bar": {...},
+</pre>
+<p>Ralf: New LongDescription:</p>
+<pre>
+The annotation path expression is intended to end in a path segment with one of the listed terms.
+For forward compatibility, clients should be prepared for the annotation to reference terms besides those listed.
+</pre>
+<p>Ralf: Pull request adapted accordingly</p>
+<p>Ralf: New definition:</p>
+<pre>
+"AllowedTerms": {
+    "$Kind": "Term",
+    "$Collection": true,
+    "$Type": "Core.QualifiedTermName",
+    "$AppliesTo": [
+        "Term",
+        "Property"
+    ],
+    "@Core.Description": "Annotate a term of type Edm.AnnotationPath, or a property of type Edm.AnnotationPath that is used within a structured term, to restrict the terms that can be targeted by the path.",
+    "@Core.LongDescription": "The annotation path expression is intended to end in a path segment with one of the listed terms. For forward compatibility, clients should be prepared for the annotation to reference terms besides those listed.",
+    "@Core.RequiresType": "Edm.AnnotationPath"
+}
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge pull request https://github.com/oasis-tcs/odata-vocabularies/pull/18 <b>Hubert</b> seconds.</p>
+<p>Ralf: No objection, motion passes</p>
+
+
+<h3 id="6.2">6.2 NEW or OPEN</h3>
+<h4 id="6.2.1">6.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1241" rel="noopener noreferrer" target="_blank">ODATA-1241</a> - Support common expressions as values in URL-JSON</h4>
+<p>Ralf: Ralf Handl created ODATA-1241:</p>
+<pre>
+---------------------------------
+
+             Summary: Extend in operator to allow comparison with multiple properties
+                 Key: ODATA-1241
+                 URL: https://issues.oasis-open.org/browse/ODATA-1241
+             Project: OASIS Open Data Protocol (OData) TC
+          Issue Type: New Feature
+          Components: URL Conventions
+    Affects Versions: V4.01_CS01
+         Environment: Proposed
+            Reporter: Ralf Handl
+             Fix For: V4.01_CS02
+</pre>
+<p>Ralf: Description</p>
+<pre>
+The in operator allows comparing a property to a list of values, e.g.
+
+$filter=Name in ('Milk', 'Cheese')
+For multi-part keys it would be helpful to allow comparison of a tuple of properties to a list of value tuples:
+
+$filter=(Firstname,Lastname) in (('John', 'Doe'),('Jane','Smith'))
+ Note that this is natively supported by some databases:
+
+https://docs.oracle.com/cd/B19306_01/server.102/b14200/conditions013.htm
+https://dev.mysql.com/doc/refman/8.0/en/comparison-operators.html#function_in
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+Allow using "property tuples" as the left operand of the in operator, and allow "tuples of tuples" as its right operand:
+
+$filter=(Firstname,Lastname) in (('John', 'Doe'),('Jane','Smith'))
+ Alternative syntax proposal with array notation:
+
+$filter=[Firstname,Lastname] in [['John', 'Doe'],['Jane','Smith']]
+</pre>
+<p>Ralf: Name in (["Milk", "Cheese"])</p>
+<p>Mike:</p>
+<pre>
+$filter=[Firstname,Lastname] in (['John', 'Doe'],['Jane','Smith'])
+$filter=['Jane','Smith'] in (['John', 'Doe'],['Jane','Smith'])
+</pre>
+<p>Ralf:</p>
+<pre>
+["Jane","Smith"] in (["John", "Doe"],["Jane","Smith"])
+</pre>
+<p>Mike:</p>
+<pre>[1+2]
+==[3]
+Do we just allow expressions in array constructors?
+</pre>
+<p>Ramesh: In SQL (Firstname,Latname) is expression that represents a array, I am not sure how that can be used in comparisions</p>
+<p>Ralf:</p>
+<pre>
+> let n = [1+2]
+undefined
+> n
+[ 3 ]
+>
+> [n]
+[ [ 3 ] ]
+>
+</pre>
+<p>Mike: Taking one step further, do we allow expressions in JSON constructs in the URL?</p>
+<pre>
+{"foo":1+2}
+=={"foo":3}
+{"foo":lastName}
+Customers?$filter=BusinessAddress eq {"Street":"123","City":"abc","Region":"xyz","ZipCode":HomeAddress/ZipCode}
+better to extend URL-JSON generically than add a one-off construct for left side of "in"
+</pre>
+<p>Hubert: use commonExpression and not just allow memberExpressions (paths to properties)</p>
+<p>Ralf:</p>
+<pre>
+{Street:"Highway"}
+Shortcut for {"Street":"Highway"}?
+Or means: take current value of property Street and use it as the name in the name-value pair?
+</pre>
+<p>Ralf: Adapted proposal:</p>
+<pre>
+llow using common expressions as "values" in URL-JSON. This will allow to construct an array from properties 
+as the left operand of the in operator:
+
+$filter=[Firstname,Lastname] in (["John","Doe"],["Jane","Smith"])
+Note: a list of arrays is already allowed as the right operand.
+</pre>
+<p>Ralf: ODATA-1241 is OPEN</p>
+<p>Ralf: Rename issue</p>
+<p>Mike: Renamed to:"Support common expressions as values in URL-JSON"</p>
+<p>Ralf: Already allowed: </p>
+<pre>
+$filter=["Joe","Miller"] in (["John","Doe"],["Jane","Smith"])
+</pre>
+<p><b>Mike</b>: I <b>move</b> to resolve ODATA-1241 as proposed. <b>George</b>.</p>
+<p>Ralf: ODATA-1241 is RESOLVED as proposed</p>
+
+<h4 id="6.2.2">6.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1240" rel="noopener noreferrer" target="_blank">ODATA-1240</a> - Chapter 2: wrong description of how to split URLs into syntax components</h4>
+<p>Ralf: Description</p>
+<pre>
+The text currently says
+
+Split undecoded URL into components scheme, hier-part, query, and fragment at first ":", then first "?", and then first "#"
+The query part is optional, and the fragment may contain the question mark character, so the descriptio is incorrect. 
+
+Don't try to capture the RFC3986 ABNF into concise and correct text.
+[18:16] Ralf Handl (SAP SE): Proposal:
+Shorten text to
+
+Split undecoded URL into components scheme, hier-part, query, and fragment
+</pre>
+<p>Ralf: ODATA-1240 is OPEN</p>
+<p>Mike: a little more context: </p>
+<pre>
+2     URL Components
+A URL used by an OData service has at most three significant parts: the service root URL, resource path and query options. Additional URL constructs (such as a fragment) can be present in a URL used by an OData service; however, this specification applies no further meaning to such additional constructs.
+Example 2: OData URL broken down into its component parts:
+http://host:port/path/SampleService.svc/Categories(1)/Products?$top=2&$orderby=Name
+\______________________________________/\____________________/ \__________________/
+                  |                               |                       |
+          service root URL                  resource path           query options
+Mandated and suggested content of these three significant URL components used by an OData service are covered in sequence in the three following chapters.
+OData follows the URI syntax rules defined in [RFC3986] and in addition assigns special meaning to several of the sub-delimiters defined by [RFC3986], so special care has to be taken regarding parsing and percent-decoding.
+[RFC3986] defines three steps for URL processing that MUST be performed before percent-decoding: 
+       Split undecoded URL into components scheme, hier-part, query, and fragment at first ":", then first "?", and then first "#" 
+       Split undecoded hier-part into authority and path
+       Split undecoded path into path segments at "/"
+After applying these steps defined by RFC3986 the following steps MUST be performed:
+       Split undecoded query at "&" into query options, and each query option at the first "=" into query option name and query option value
+       Percent-decode path segments, query option names, and query option values exactly once
+       Interpret path segments, query option names, and query option values according to OData rules
+</pre>
+<p>Mike: Probably better to talk about hier-part in the parsing section, to avoid confusion with resource path in first part. Here is the full text of section 2:</p>
+<pre>
+2     URL Components
+A URL used by an OData service has at most three significant parts: the service root URL, resource path and query options. Additional URL constructs (such as a fragment) can be present in a URL used by an OData service; however, this specification applies no further meaning to such additional constructs.
+Example 2: OData URL broken down into its component parts:
+http://host:port/path/SampleService.svc/Categories(1)/Products?$top=2&$orderby=Name
+\______________________________________/\____________________/ \__________________/
+                  |                               |                       |
+          service root URL                  resource path           query options
+Mandated and suggested content of these three significant URL components used by an OData service are covered in sequence in the three following chapters.
+OData follows the URI syntax rules defined in [RFC3986] and in addition assigns special meaning to several of the sub-delimiters defined by [RFC3986], so special care has to be taken regarding parsing and percent-decoding.
+[RFC3986] defines three steps for URL processing that MUST be performed before percent-decoding: 
+       Split undecoded URL into components scheme, hier-part, query, and fragment at first ":", then first "?", and then first "#" 
+       Split undecoded hier-part into authority and path
+       Split undecoded path into path segments at "/"
+After applying these steps defined by RFC3986 the following steps MUST be performed:
+       Split undecoded query at "&" into query options, and each query option at the first "=" into query option name and query option value
+       Percent-decode path segments, query option names, and query option values exactly once
+       Interpret path segments, query option names, and query option values according to OData rules
+The OData rules are defined in this document and the [OData-ABNF]. Note that the ABNF is not expressive enough to define what a correct OData URL is in every imaginable use case. This specification document defines additional rules that a correct OData URL MUST fulfill. In case of doubt on what makes an OData URL correct the rules defined in this specification document take precedence. Note also that the rules in [OData-ABNF] assume that URLs and URL parts have been percent-encoding normalized as described in section 6.2.2.2 of [RFC3986] before applying the grammar to them, i.e. all characters in the unreserved set (see rule unreserved in  [OData-ABNF]) are plain literals and not percent-encoded. For characters outside of the unreserved set that are significant to OData the ABNF rules explicitly state whether the percent-encoded representation is treated identical to the plain literal representation. This is done to make the input strings in the ABNF test cases more readable.
+For example, one of these rules is that single quotes within string literals are represented as two consecutive single quotes.
+Example 3: valid OData URLs:
+http://host/service/People('O''Neil')
+http://host/service/People(%27O%27%27Neil%27) 
+http://host/service/People%28%27O%27%27Neil%27%29
+http://host/service/Categories('Smartphone%2FTablet')
+Example 4: invalid OData URLs:
+http://host/service/People('O'Neil') 
+http://host/service/People('O%27Neil') 
+http://host/service/Categories('Smartphone/Tablet') 
+The first and second examples are invalid because a single quote in a string literal must be represented as two consecutive single quotes. The third example is invalid because forward slashes are interpreted as path segment separators and Categories('Smartphone is not a valid OData path segment, nor is Tablet').
+</pre>
+<p>Mike: I would do a 2.1 as Parsing rules and a 2.2 as OData ABNF, keep the three parts of an OData url as top-level and use hier-part in section 2.1</p>
+<p>Mike:</p> 
+<pre>
+1) Put parsing rules in a 2.1 subsection, and OData ANBF in a 2.2 subsection.
+2) In Parsing rules, shorten text of first step to:
+ * Split undecoded URL into components scheme, hier-part, query, and fragment
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1240 as per the amended proposal. <b>Mike</b>.</p>
+<p>Ralf: ODATA-1240 is RESOLVED with the amended proposal</p>
+
+<h4 id="6.2.3">6.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1239" rel="noopener noreferrer" target="_blank">ODATA-1239</a> - Define a mechanism to distinguish between inserted and updated entities in a Delta Response</h4>
+<p>Ralf: ODATA-1239 is OPEN</p>
+<p>Mike: concern that delta until now is idempotent, so you can apply the same delta twice, giving the same result</p>
+<p>Ralf: Indicating that an entity is inserted versus updated might tempt implementations to break this</p>
+<p>Hubert: make sure that we describe that entities in delta payloads are UPSERT-ed and that UPSERT rules are applied</p>
+<p>George: Use of & is defined in https://tools.ietf.org/html/rfc6570</p>
+<h4 id="6.2.4">6.2.4 <a href="https://issues.oasis-open.org/browse/ODATA-1238" rel="noopener noreferrer" target="_blank">ODATA-1238</a> - Clarifications for select-list in ContextUrl</h4>
+<p>Mike: Currently we say:</p>
+<pre>
+Context URL templates:
+  {context-url}#{entity-set}{/type-name}{select-list}/$entity
+  {context-url}#{singleton}{select-list}
+  {context-url}#{type-name}{select-list}
+If a single entity contains a subset of properties, the parenthesized comma-separated list of the selected defined or dynamic properties, 
+navigation properties, functions, and actions is appended to the entity-set after an optional type-cast segment and prior to appending /$entity. 
+If the response is not bound to a single entity set, the select-list is instead appended to the 
+Unknown macro: {type-name} 
+of the returned entity. 
+The shortcut * represents the list of all structural properties. Properties defined on types derived from the type of the entity set 
+(or type specified in the type-cast segment if specified) are prefixed with the qualified name of the derived type as defined in [OData-ABNF]. 
+Note that expanded properties are implicitly selected.
+OData 4.01 responses MAY use the shortcut pattern namespace.* to represent the list of all bound actions or functions available for 
+entities in the collection, see system query option $select.
+</pre>
+<p>Mike: note the statement: </p>
+<pre>
+"Note that expanded properties are implicitly selected."
+</pre>
+<p>Mike: Proposal 1: </p>
+<pre>
+Remove the statement "Note that expanded properties are implicitly selected."  We do not expect that the navigation link is 
+implicitly included just because you expanded the nav prop.
+</pre>
+<p>Ralf: Agreed</p>
+<p>Mike:</p>
+<pre>
+Customers?$select=name,Orders =>contextUrl= Customers(name,Orders) => result contains nav link for Orders
+Customers?$select=name&$expand=Orders => contextUrl Customers(name,Orders()) => results contains expanded orders
+</pre>
+<p>Ralf: Do we need the Orders() part?</p>
+<p>Mike:</p>
+<pre>
+Customers?$select=name&$expand=Orders($select=Amount) => ContextUrl = Customers(name,Orders(Amount)) => results contains amount of expanded orders
+Customers?$select=name,Orders&$expand=Orders => ContextUrl = Customers(name,Orders,Orders()) => includes both nav link and expanded orders
+</pre>
+<p>Mike: Next issue: </p>
+<pre>
+If my contextUrl contains only expanded properties, what is selected? i.e., ContextUrl => Customers(Orders())
+http://host/service/Employees(1)/Sales.Manager?
+$expand=DirectReports($select=FirstName,LastName;$levels=4)
+http://host/service/$metadata
+#Employees/Sales.Manager(DirectReports+(FirstName,LastName))/$entity
+</pre>
+<p>Mike: This implies that if I only have expanded properties in the contextUrl, I am implicitly selecting all properties of the outer resource</p>
+<p>Ralf: Agreed</p>
+<p>Mike: </p>
+<pre>
+If we do Customers?$select=Address/City, Address/State => ContextUrl = Customers(Address/City,Address/State)
+Alternately, you can say Customers?$select=Address(City,State) => ?
+Assertion: this is just syntactic sugar over the former; the contexturl should be the same as the first example.
+</pre>
+<p>Mike: Next issue: How are functions/actions represented in ContextUrl?</p>
+<p>Ralf: Agreed, with slight regret</p>
+<p>Mike: </p>
+<pre>
+1) Always qualified with (namespace?alias?)
+</pre>
+<p>Mike: in the abnf:</p>
+<pre>
+select         = ( "$select" / "select" ) EQ selectItem *( COMMA selectItem )
+selectItem     = STAR
+               / allOperationsInSchema 
+               / [ ( qualifiedEntityTypeName / qualifiedComplexTypeName ) "/" ] 
+                 ( selectProperty
+                 / qualifiedActionName  
+                 / qualifiedFunctionName  
+                 )
+selectProperty = primitiveProperty  
+               / primitiveColProperty [ OPEN selectOptionPC *( SEMI selectOptionPC ) CLOSE ]
+               / navigationProperty
+               / selectPath [ OPEN selectOption *( SEMI selectOption ) CLOSE
+                            / "/" selectProperty 
+                            ]
+qualifiedFunctionName = namespace "." function [ OPEN parameterNames CLOSE ]
+</pre>
+<p>Ralf: </p>
+<pre>
+; The parameterNames uniquely identify the bound function overload
+; Necessary only if it has overloads
+optionallyQualifiedActionName   = [ namespace "." ] action
+optionallyQualifiedFunctionName = [ namespace "." ] function [ OPEN parameterNames CLOSE ]
+</pre>
+<p>Mike: In contextUrl functions w/o parens mean all overloads, functions w/parens mean specific overloads.  actions never have parens.</p>
+<p>Ralf: Note: bug in ABNF - case of no non-binding-parameters not covered</p>
+
+<h2 id="7">7. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday October 18, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday October 25, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+</pre>
+
+<h2 id="8">8. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
