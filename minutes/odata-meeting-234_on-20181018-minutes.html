@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #234 Thursday October 18, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='3def40f535297edaff1f80f1b619accd443948b7f67eefab066c7a77761f3a41b45e1e9c13b2b540053d7bf87fa17ffdb9442454b2339566c56dc143b4459055' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #234 Thursday October 18, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-10-18 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46278">normative attendance sheet for this meeting (event_id=46278)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf:</p>
+<pre>
+Gerald: add https://issues.oasis-open.org/browse/ODATA-1244 to Data Aggregation issues
+Mike & George: discuss ODATA-1064 Add ability to annotate collections to return only count and NextLink
+Gerald: no need to discuss ODATA-1244 today, just have it on the list
+</pre>
+<p>Agenda is approved with the above changes.</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from October 11 2018 Meeting #233</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64065/odata-meeting-233_on-20181011-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64065/odata-meeting-233_on-20181011-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<h3 id="4.1">4.1 Action items due</h3>
+<p>None.</p>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Nothing noted</p> 
+
+<h2 id="5">5. Issues</h2>
+<h3 id="5.1">5.1 V4.01: New or Open</h3>
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1064" rel="noopener noreferrer" target="_blank">ODATA-1064</a> - Add ability to annotate collections to return only count and NextLink</h4>
+<p>Ralf: Presentation: <a href="https://www.oasis-open.org/apps/org/workgroup/odata/download.php/64089/Example%20of%20need%20to%20return%20NavigationLink..pptx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/apps/org/workgroup/odata/download.php/64089/Example of need to return NavigationLink..pptx</a></p>
+<p>Mike: this seems to be a special case of people wanting more control over which control information is part of the response, somewhere between minimal and full metadata</p>
+<p>Ralf: To be continued next week</p>
+<p>George: On 1064: proposing possibilities: </p>
+<pre>
+1) add annotation@IncludeControl=(navigationLink, associationLink... control attributes.)  apply to EntityContainer or other meta
+2) add qualifier to header: Accept: Application/Json;odata.metadata='minimum+navigationLink+associationLink+...}
+
+Need to check whether or not Redfish requires navigationLink.
+</pre>
+
+<h3 id="5.2">5.2 Applied</h3>
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1227" rel="noopener noreferrer" target="_blank">ODATA-1227</a> - Improve description of filter expression restrictions</h4>
+<p>Ralf: </p>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/commit/88f6efe8f91b66b147a2fb168f4f560b2c5684ad
+"@Core.Description": "These properties only allow a subset of filter expressions. A valid filter expression for a single property can 
+be enclosed in parentheses and combined by `and` with valid expressions for other properties."
+</pre>
+<p><b>Mike</b>: I <b>move</b> we close ODATA-1227 as applied. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1227 is CLOSED as applied</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1222" rel="noopener noreferrer" target="_blank">ODATA-1222</a> - Validation: add terms MinItems and MaxItems</h4>
+<p>Ralf: </p>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/21 - new terms
+
+"MaxItems": {
+    "$Kind": "Term",
+    "$Type": "Edm.Int64",
+    "$AppliesTo": [
+        "Collection"
+    ],
+    "@Core.Description": "The annotated collection must have at most the specified number of items."
+},
+"MinItems": {
+    "$Kind": "Term",
+    "$Type": "Edm.Int64",
+    "$AppliesTo": [
+        "Collection"
+    ],
+    "@Core.Description": "The annotated collection must have at least the specified number of items."
+}
+
+&lt;Term Name="MaxItems" Type="Edm.Int64" Nullable="false" AppliesTo="Collection">
+  &lt;Annotation Term="Core.Description" String="The annotated collection must have at most the specified number of items." />
+&lt;/Term>
+&lt;Term Name="MinItems" Type="Edm.Int64" Nullable="false" AppliesTo="Collection">
+  &lt;Annotation Term="Core.Description" String="The annotated collection must have at least the specified number of items." />
+&lt;/Term>
+</pre>
+<p><b>Mike</b>: I <b>move</b> we close ODATA-1222 as applied. <b>Matt</b> seconds.</p>
+<p>Ralf: ODATA-1222 is CLOSED as applied</p>
+
+<h3 id="5.3">5.3 Pull Requests for partially applied issues</h3>
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1241" rel="noopener noreferrer" target="_blank">ODATA-1241</a> - Support common expressions as values in URL-JSON</h4>
+<p>Ralf: </p>
+<pre>
+https://github.com/oasis-tcs/odata-abnf/pull/5
+
+Test cases:
+&lt;TestCase Name="5.1.1.1.12 Logical Operator Examples" Rule="boolCommonExpr">
+  &lt;Input>["Joe","Smith"] in (["John","Doe"],["Jane","Smith"])&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.1.12 Logical Operator Examples" Rule="boolCommonExpr">
+  &lt;Input>[FirstName,LastName] in (["John","Doe"],["Jane","Smith"])&lt;/Input>
+&lt;/TestCase>
+
+More:
+&lt;TestCase Name="5.1.1.14.2 simple array" Rule="commonExpr">
+  &lt;Input>FirstName in ["Miller","Smith"]&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 array with single-quoted OData strings" Rule="commonExpr">
+  &lt;Input>FirstName in ["Miller",'Smith']&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 empty array" Rule="commonExpr">
+  &lt;Input>FirstName in []&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 mixed array" Rule="commonExpr">
+  &lt;Input>["Hello",42,true,false,null,'World']&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 array of property names" Rule="commonExpr">
+  &lt;Input>[FirstName,LastName]&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 empty object" Rule="commonExpr">
+  &lt;Input>{}&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 object with concrete values" Rule="commonExpr">
+  &lt;Input>{"FirstName":"John","LastName":"Doe","Sizes":["Large","Small"]}&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 object with expression values" Rule="commonExpr">
+  &lt;Input>{"FirstName":Customer/FirstName,"LastName":Manager/LastName,"Sizes":[1, 2 add 3]}&lt;/Input>
+&lt;/TestCase>
+&lt;TestCase Name="5.1.1.14.2 array with 'untyped' values" Rule="commonExpr">
+  &lt;Input>[[],{},true,false,null,42,{"no property name":"value","@something":true}]&lt;/Input>
+&lt;/TestCase>
+</pre>
+<p>Mike: restrict paren-style lists to right side of "in" operator</p>
+<p>Ralf: require at least two items with a comma inbetween?</p>
+<p>Ralf: Allowed:</p>
+<pre>
+a in [1,2]
+a in ([1,2])
+</pre>
+<p>Mike: I do not want to have to have special code in order to check for membership in a single versus multiple values.</p>
+<p>Ralf:</p>
+<pre>
+[1,2] eq ([1,2])
+</pre>
+<p>Ralf: Time is up, continue discussion next week</p>
+<p>Ralf: Consider scrapping "in (...)" and allow only "in [...]"</p>
+
+<h2 id="6">6. Next meetings</h2>
+<p>Agreed next meetings:</p>
+<pre>
+Thursday October 25, 2018 during 8-10 am PDT (17:00-19:00 CEST)
+Thursday November 08, 2018 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+<p>Ralf:Tentative agreement to skip meeting on November 01</p>
+<pre>
+Thursday November 01, 2018 during 8-10 am PDT (16:00-18:00 CET)  public holiday in Germany
+</pre>
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
