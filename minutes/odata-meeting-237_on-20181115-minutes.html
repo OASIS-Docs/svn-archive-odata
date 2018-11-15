@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #237 Thursday November 15, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='e1fe13e37298f7d0b11bb6bcaea4beb76e03598b308237c95e8d869f4c96068a39ccd19ce3122b542a0f6e892f960498bbb864d29f4eef7de75c07ec70c19c2b' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #237 Thursday November 15, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-11-15 0800-1000 PDT
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Saurabh Madan (Microsoft)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46282">normative attendance sheet for this meeting (event_id=46282)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf: Agenda is approved</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from November 08 2018 Meeting #236</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64213/odata-meeting-236_on-20181108-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64213/odata-meeting-236_on-20181108-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<p>No Updates</p>
+
+<h3 id="4.1">4.1 Action items due</h3>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p><a href="https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx</a></p>
+<p>Mark: </p>
+<pre>
+Reviewed changes to Header registration document.
+There were no comments on the changes.
+Mark to resend document to Chet to forward to IANA
+</pre>
+
+<h2 id="5">5. Issues</h2>
+<h3 id="5.0">5.0 Data Aggregation: NEW or OPEN with concrete proposal</h3>
+
+<h4 id="5.0.1">5.0.1 <a href="https://issues.oasis-open.org/browse/ODATA-1255" rel="noopener noreferrer" target="_blank">ODATA-1255</a> - Correct usage of $count</h4>
+<p>Gerald: </p>
+<pre>
+GET ~/Products?$apply=groupby((Name),aggregate(Sales/$count as SalesCount))
+GET ~/Products?$apply=groupby((Name),aggregate(Sales/$count with sum as SalesCount))
+</pre>
+<p>Ralf: ODATA-1255 is OPEN</p>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1255 as proposed. <b>Gerald</b> seconds.</p>
+<p>Ralf: ODATA-1255 is RESOLVED as proposed</p>
+
+<h4 id="5.0.2">5.0.2 <a href="https://issues.oasis-open.org/browse/ODATA-1244" rel="noopener noreferrer" target="_blank">ODATA-1244</a> - Extend compute to work with aggregated values calculated from the input set</h4>
+<p>Ralf: Description</p>
+<pre>
+Currently, there is no possibility to combine values of a single entity with an aggregated value determined 
+from the input set in a single calculation. Expressions passed to the compute transformation always operate 
+on properties of the individual entities in the input set. This prevents use cases like calculating the ratio 
+of an entity's property value to an aggregated value from the input set. 
+Examples for ratio calculations can be found in ODATA-947
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+1.
+Add a sub-section 3.14.1 below Transformation Compute to extend the compute expression rules with an aggregate 
+function that has a single parameter accepting a compute-aggregate expression and returns the aggregated value 
+of type Edm.PrimitiveType as the result from applying the aggregate expression on the instances of the input set of compute.
+
+A compute-aggregate expression offers the same capabilities as an aggregate expression defined for the aggregate 
+transformation except that it does not support aggregation on related entities, and it never includes an alias 
+for introducing a dynamic property containing the aggregated value.
+
+Applying the aggregate function is only valid within the compute transformation.
+
+2.
+In the Data Aggregations ABNF, define the rule for computeAggregateMethodCallExpr as
+
+computeAggregateMethodCallExpr = 'aggregate' OPEN BWS computeAggregateExpr BWS CLOSE
+
+computeAggregateExpr = commonExpr aggregateWith [ aggregateFrom ]
+                     / pathPrefix primitiveProperty aggregateWith [ aggregateFrom ]
+                     / '$count'
+                     / pathPrefix customAggregate [ aggregateFrom ]
+Add the computeAggregateCallExpr rule to the set of rules recognized by methodCallExpr within a commonExpr passed 
+to the compute transformation:
+
+methodCallExpr =/ computeAggregateMethodCallExpr ; only valid when applied within compute transf
+</pre>
+<p>Ralf: Changes to ABNF and test cases: <a href="https://github.com/oasis-tcs/odata-abnf/pull/11/files" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-abnf/pull/11/files</a></p>
+<p>Ralf: Discussion on "only valid within compute transformation"</p>
+<p>Gerald: Applying the aggregate function is only defined within the compute transformation.</p>
+<p>Mike: </p>
+<pre>
+allow services to accept it in general
+completely remove the comment and generally extend Common Expression
+</pre>
+<p>Ralf: ODATA-1244 is OPEN</p>
+
+<h4 id="5.0.3">5.0.3 <a href="https://issues.oasis-open.org/browse/ODATA-947" rel="noopener noreferrer" target="_blank">ODATA-947</a> - Transformation for computing ratios with aggregated values</h4>
+<p>Gerald proposes to close this without action in favor of ODATA-1244</p>
+<p><b>Gerald</b>: I <b>move</b> to close ODATA-947 w/o action. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-947 is CLOSED without action</p>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1216" rel="noopener noreferrer" target="_blank">ODATA-1216</a> - Terms for POST/PATCH/PUT with system query options to shape response</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/29 
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge pull/29 and close ODATA-1216 as applied. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1216 is CLOSED as applied</p>
+
+<h4 id="5.1.2">5.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1188" rel="noopener noreferrer" target="_blank">ODATA-1188</a> - Allow using instance annotations in $select and $expand</h4> 
+<pre>
+https://github.com/oasis-tcs/odata-abnf/pull/7
+</pre>
+<p>Hubert and Mike: disallow cleartext # only in query options, require cleartext # in context URL</p>
+<p>Mike: point out in 440/441 that these are semantically complex-valued and entity-valued</p>
+
+<h4 id="5.1.3">5.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1203" rel="noopener noreferrer" target="_blank">ODATA-1203</a> - Allow numeric indexes in Path constructs within annotations</h4>
+<pre>
+https://tools.oasis-open.org/version-control/browse/wsvn/odata/trunk/4.01%20spec/schemas/edm.xsd?op=diff&rev=1031
+https://github.com/oasis-tcs/odata-csdl-schemas/pull/1
+https://www.oasis-open.org/committees/download.php/64129/odata-csdl-json-v4.01-wd05-2018-10-22.docx 
+https://www.oasis-open.org/committees/download.php/64130/odata-csdl-xml-v4.01-wd06-2018-10-22.docx  
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to accept SVN revision 1031 and merge pull/1 to odata-csdl-schemas. <b>Hubert</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<h4 id="5.1.4">5.1.4 <a href="https://issues.oasis-open.org/browse/ODATA-1183" rel="noopener noreferrer" target="_blank">ODATA-1183</a> - Allow Singletons to be null</h4>
+<pre>
+https://github.com/oasis-tcs/odata-csdl-schemas/pull/2
+https://www.oasis-open.org/committees/download.php/64129/odata-csdl-json-v4.01-wd05-2018-10-22.docx
+https://www.oasis-open.org/committees/download.php/64130/odata-csdl-xml-v4.01-wd06-2018-10-22.docx 
+</pre>
+<p><b>Mike</b>: I <b>move</b> to close ODATA-1183 as applied. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1183 is CLOSED as applied</p>
+
+<h4 id="5.1.5">5.1.5 <a href="https://issues.oasis-open.org/browse/ODATA-1170" rel="noopener noreferrer" target="_blank">ODATA-1170</a> - Allow @odata.type for isomorphy to CSDL XML</h4>
+<pre>
+https://github.com/oasis-tcs/odata-csdl-schemas/pull/3 
+https://www.oasis-open.org/committees/download.php/64129/odata-csdl-json-v4.01-wd05-2018-10-22.docx 
+</pre>
+<p>Ralf: Section 2.1.2.2: @type for objects only needed if not heuristically determinable - align with text in JSON Format spec</p>
+<p><b>Ralf</b>: I <b>move</b> to merge https://github.com/oasis-tcs/odata-csdl-schemas/pull/3. <b>Mike</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<h4 id="5.1.6">5.1.6 <a href="https://issues.oasis-open.org/browse/ODATA-1232" rel="noopener noreferrer" target="_blank">ODATA-1232</a> - Support Union types</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/27 
+</pre>
+<p><b>Mike</b>: I <b>move</b> to close ODATA-1232 as applied. <b>Stefan</b> seconds.</p>
+<p>Ralf: ODATA-1232 is CLOSED as applied</p>
+
+<h4 id="5.1.7">5.1.7 <a href="https://issues.oasis-open.org/browse/ODATA-1229" rel="noopener noreferrer" target="_blank">ODATA-1229</a> - Introduce LocalDateTime TypeDef to apply to string datatype</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/23
+https://www.oasis-open.org/committees/download.php/64118/odata-v4.01-wd06-part2-url-conventions-2018-10-19.docx 
+</pre>
+<p><b>Mike</b>: I <b>move</b> to close ODATA-1229 as applied. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1229 is CLOSED as applied</p>
+
+<h4 id="5.1.8">5.1.8 <a href="https://issues.oasis-open.org/browse/ODATA-1208" rel="noopener noreferrer" target="_blank">ODATA-1208</a> - Specify the finest possible granularity for Duration</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/22
+https://www.oasis-open.org/committees/download.php/64129/odata-csdl-json-v4.01-wd05-2018-10-22.docx 
+https://www.oasis-open.org/committees/download.php/64130/odata-csdl-xml-v4.01-wd06-2018-10-22.docx 
+</pre>
+<p>Ralf:</p>
+<pre>
+CSDL JSON: typo in reference to OData-Measures, still "Core" hanging around
+"OData-VocMeasures", not "OData-CoreMeasures"
+Same in CSDL XML
+</pre>
+<p>George: Looking at ISO_Dis 8601-1.pdf.  Local time is implied if Z or +hhmmm is missing.</p>
+<p>Stefan: All protocols I know with servers or clients weak on timezones settled on lack of zone indicator => UTC - funny idea to play with that now ...</p>
+<p><b>Mike</b>: I <b>move</b> we accept the change for ODATA-1208 as applied in https://github.com/oasis-tcs/odata-vocabularies/pull/22. <b>Stefan</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<h4 id="5.1.9">5.1.9 <a href="https://issues.oasis-open.org/browse/ODATA-1202" rel="noopener noreferrer" target="_blank">ODATA-1202</a> - Deep update with nested delta items should allow Core.ContentID</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/25
+https://www.oasis-open.org/committees/download.php/64119/odata-v4.01-wd06-part1-protocol-2018-10-19.docx 
+</pre>
+<p>Ralf: Typo "Upadate" in vocabulary to be fixed</p>
+<p><b>Matt</b>: I <b>move</b> we close ODATA-1202 with the amendment proposed by Hubert. <b>Hubert</b> seconds.</p>
+<p>Ralf: ODATA-1202 is CLOSED as applied</p>
+
+<h4 id="5.1.10">5.1.10 <a href="https://issues.oasis-open.org/browse/ODATA-1114" rel="noopener noreferrer" target="_blank">ODATA-1114</a> - If-Then-Else in $batch requests</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/26
+https://www.oasis-open.org/committees/download.php/64120/odata-json-format-v4.01-wd06-2018-10-19.docx 
+</pre>
+<p>Nothng noted.</p>
+
+<h4 id="5.1.11">5.1.11 <a href="https://issues.oasis-open.org/browse/ODATA-1201" rel="noopener noreferrer" target="_blank">ODATA-1201</a> - Improve the syntax of aggregation exceptions with "from"</h4>
+<pre>
+https://github.com/oasis-tcs/odata-abnf/pull/10 
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge the pull request for https://github.com/oasis-tcs/odata-abnf/pull/10. <b>Hubert</b> seconds.</p>
+<p>Ralf: No objections, motion passes</p>
+
+<h3 id="5.2">5.2 Vocabularies: NEW or OPEN with concrete proposal</h3>
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1200" rel="noopener noreferrer" target="_blank">ODATA-1200</a> - ODATA-884 / Support sample values for types, parameters, request/response bodies</h4>
+<p>Not processed.</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1194" rel="noopener noreferrer" target="_blank">ODATA-1194</a> - Add term Core.Example to allow including annotation examples in term definitions</h4>
+<p>Not processed.</p>
+
+<h4 id="5.2.3">5.2.3 <a href="https://issues.oasis-open.org/browse/ODATA-1176" rel="noopener noreferrer" target="_blank">ODATA-1176</a> - Capabilities: add new term SelectSupport</h4>
+<p>Not processed.</p>
+
+<h3 id="5.3">5.3 V4.01: NEW or OPEN</h3>
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1249" rel="noopener noreferrer" target="_blank">ODATA-1249</a> - edm.xsd: ActionImport and IncludeInServiceDocument</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.2">5.3.2 <a href="https://issues.oasis-open.org/browse/ODATA-1248" rel="noopener noreferrer" target="_blank">ODATA-1248</a> - csdl.schema.json: add descriptions to all schema elements</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.3">5.3.3 <a href="https://issues.oasis-open.org/browse/ODATA-1245" rel="noopener noreferrer" target="_blank">ODATA-1245</a> - Extract expression syntax into own sub-section next to $filter</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.4">5.3.4 <a href="https://issues.oasis-open.org/browse/ODATA-1243" rel="noopener noreferrer" target="_blank">ODATA-1243</a> - Clarify whether $orderby and string comparison with ge, gt, le, lt is language-specific</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.5">5.3.5 <a href="https://issues.oasis-open.org/browse/ODATA-1257" rel="noopener noreferrer" target="_blank">ODATA-1257</a> - Do URLs within a Batch Request need to be URL Encoded?</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.6">5.3.6 <a href="https://issues.oasis-open.org/browse/ODATA-1254" rel="noopener noreferrer" target="_blank">ODATA-1254</a> - Can the default set of properties change over time?</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.7">5.3.7 <a href="https://issues.oasis-open.org/browse/ODATA-1250" rel="noopener noreferrer" target="_blank">ODATA-1250</a> - GeoJSON, SRID, and LineString</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.8">5.3.8 <a href="https://issues.oasis-open.org/browse/ODATA-1165" rel="noopener noreferrer" target="_blank">ODATA-1165</a> - Describe $expand and $select via prose text and examples, remove ABNF snippets</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.9">5.3.9 <a href="https://issues.oasis-open.org/browse/ODATA-1242" rel="noopener noreferrer" target="_blank">ODATA-1242</a> - Clarify that resolved relative URIs in batch responses cannot contain content-ID references</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.10">5.3.10 <a href="https://issues.oasis-open.org/browse/ODATA-1226" rel="noopener noreferrer" target="_blank">ODATA-1226</a> - Ambiguity with Capabilities.ChangeTracking annotation</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.11">5.3.11 <a href="https://issues.oasis-open.org/browse/ODATA-1253" rel="noopener noreferrer" target="_blank">ODATA-1253</a> - Abstract type definition Core.Number as a super-type of all numeric types</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.12">5.3.12 <a href="https://issues.oasis-open.org/browse/ODATA-1246" rel="noopener noreferrer" target="_blank">ODATA-1246</a> - Allow BaseType to be a ComplexType</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.13">5.3.13 <a href="https://issues.oasis-open.org/browse/ODATA-1239" rel="noopener noreferrer" target="_blank">ODATA-1239</a> - Define a mechanism to distinguish between inserted and updated entities in a Delta Response</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.14">5.3.14 <a href="https://issues.oasis-open.org/browse/ODATA-1238" rel="noopener noreferrer" target="_blank">ODATA-1238</a> - Clarifications for select-list in ContextUrl</h4>
+<p>Not processed.</p> 
+
+<h4 id="5.3.15">5.3.15 <a href="https://issues.oasis-open.org/browse/ODATA-1198" rel="noopener noreferrer" target="_blank">ODATA-1198</a> - ETag handling deviations from RFC7232 are avoidable if we consider two kinds of ETag (ETag in response header and ETag in response payload)</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.16">5.3.16 <a href="https://issues.oasis-open.org/browse/ODATA-1168" rel="noopener noreferrer" target="_blank">ODATA-1168</a> - Clarify the use of ETags for Avoiding Update Conflicts</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.17">5.3.17 <a href="https://issues.oasis-open.org/browse/ODATA-1135" rel="noopener noreferrer" target="_blank">ODATA-1135</a> - Document use of JSON $schema</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.18">5.3.18 <a href="https://issues.oasis-open.org/browse/ODATA-1064" rel="noopener noreferrer" target="_blank">ODATA-1064</a> - Add ability to annotate collections to return only count and NextLink</h4>
+<p>Not processed.</p>
+
+<h4 id="5.3.19">5.3.19 <a href="https://issues.oasis-open.org/browse/ODATA-1005" rel="noopener noreferrer" target="_blank">ODATA-1005</a> - Make sure we have capabilities for all new 4.01 functionality</h4>
+<p>Not processed.</p>
+
+
+<h3 id="5.4">5.4 Data Aggregation: NEW or OPEN</h3>
+<p>Not processed.</p>
+
+<h3 id="5.5">5.5 Vocabularies: NEW or OPEN that need more discussion</h3>
+<p>Not processed.</p>
+
+<h2 id="6">6. Next meetings</h2>
+<pre>
+Thursday November 22, 2018: no meeting – Thanksgiving in the US
+Thursday November 29, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday December 06, 2018 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
