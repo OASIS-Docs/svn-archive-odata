@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #238 Thursday November 29, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='8a82251fa71501a989076abbba8a1775c8d396c9cb9f38a253be5f055c3fd3858414023bd35f6d8463a2e176a2d5722b9132bf2d42660bbd6db2711f7e5ac33d' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #238 Thursday November 29, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-11-29 0800-1000 PST
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46284">normative attendance sheet for this meeting (event_id=46284)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Gerald wants to discuss</p>
+<pre>
+ii.ODATA-1244 Extend compute to work with aggregated values calculated from the input set after the applied issues
+</pre>
+<p>Mike wants to discuss:</p>
+<pre>
+x.ODATA-1254 Can the default set of properties change over time?
+ix.ODATA-1257 Do URLs within a Batch Request need to be URL Encoded?
+viii.ODATA-1258 Should we allow arrays of primitive in term definitions?
+after Data Aggregation, time-boxed to 30 minutes
+</pre>
+<p>Ralf: Agenda is approved with these changes</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from November 15 2018 Meeting #237</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64263/odata-meeting-237_on-20181115-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64263/odata-meeting-237_on-20181115-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<p>No Updates</p>
+
+<h3 id="4.1">4.1 Action items due</h3>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p><a href="https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx</a></p>
+<p>Ralf: </p>
+<pre>
+Mark updated the change history section and forwarded the document to Chet Ensign
+Mark will follow up on Monday
+</pre>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1206" rel="noopener noreferrer" target="_blank">ODATA-1206</a> - Explicitly note support for collection-valued navigation/complex properties in property paths in aggregate/groupby</h4>
+<pre>
+1.https://github.com/oasis-tcs/odata-abnf/pull/13
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge <a href="https://github.com/oasis-tcs/odata-abnf/pull/13" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-abnf/pull/13</a>. <b>Mike</b> seconds.</p>
+<p>Ralf: No objection, motion passes</p>
+
+<h4 id="5.1.2">5.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1188" rel="noopener noreferrer" target="_blank">ODATA-1188</a> - Allow using instance annotations in $select and $expand</h4>
+<pre>
+1.https://github.com/oasis-tcs/odata-abnf/pull/7
+</pre>
+<p><b>Mike</b>: I <b>move</b> we approve the application of ODATA-1188 to the abnf and merge <a href="https://github.com/oasis-tcs/odata-abnf/pull/7" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-abnf/pull/7</a></p>
+<p><b>Ralf</b>: I <b>move</b> to merge <a href="https://github.com/oasis-tcs/odata-abnf/pull/7" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-abnf/pull/7</a>. <b>George</b> seconds.</p>
+<p>Ralf: No objections, motion passes</p>
+
+<h4 id="5.1.3">5.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1114" rel="noopener noreferrer" target="_blank">ODATA-1114</a> - If-Then-Else in $batch requests</h4>
+<pre>
+1.https://github.com/oasis-tcs/odata-vocabularies/pull/26 
+2.https://www.oasis-open.org/committees/download.php/64120/odata-json-format-v4.01-wd06-2018-10-19.docx
+</pre>
+<p><b>Ralf</b>: I <b>move</b> to merge <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/26" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/26</a>. <b>George</b> seconds.</p>
+<p>Ralf: No objections, motion passes</p>
+
+<h4 id="5.1.4">5.1.4 <a href="https://issues.oasis-open.org/browse/ODATA-1244" rel="noopener noreferrer" target="_blank">ODATA-1244</a> - Extend compute to work with aggregated values calculated from the input set</h4>
+<p>Gerald: excerpt from ABNF proposal:</p>
+<pre>
+aggregateMethodCallExpr = 'aggregate' OPEN BWS aggregateFunctionExpr BWS CLOSE 
+ 
+aggregateFunctionExpr   = commonExpr aggregateWith [ aggregateFrom ]
+GET ~/Sales?$apply=
+compute(Amount div aggregate(aggregate(Amount with sum) with average) as RelativeOrderSize)
+GET ~/Sales?$apply=groupby((Customer),compute(aggregate(Amount with sum) as TotalAmount))
+https://issues.oasis-open.org/projects/ODATA/issues/ODATA-1244?filter=allopenissues
+</pre>
+<p>Ralf: </p>
+<pre>
+Agreement on functionality
+More examples needed
+Concise prose text needed
+Gerald to rework proposal, and ideally align with Hubert up-front
+</pre>
+<p>Gerald: Clarify input set for lambda operators</p>
+<p>Ralf: Mike is capturing his comments in the Jira issue</p>
+
+<h4 id="5.1.5">5.1.5 <a href="https://issues.oasis-open.org/browse/ODATA-1254" rel="noopener noreferrer" target="_blank">ODATA-1254</a> - Can the default set of properties change over time?</h4>
+<p>Ralf: ODATA-1254 is OPEN</p>
+<p><b>Mike</b>: I <b>move</b> to resolve ODATA_1254 as proposed. <b>Matt</b> seconds.</p>
+<p>Ralf: ODATA-1254 is RESOLVED as proposed</p>
+
+<h4 id="5.1.6">5.1.6 <a href="https://issues.oasis-open.org/browse/ODATA-1257" rel="noopener noreferrer" target="_blank">ODATA-1257</a> - Do URLs within a Batch Request need to be URL Encoded?</h4>
+<p>Ralf: ODATA-1257 is OPEN</p>
+<p>Ralf: </p>
+<pre>
+Only the initial producer of a relative URL knows that it is a relative URL, and whether parts of the URL need to be encoded or not
+Critical are: colons in relative URLs, they MUST be percent-encoded to not confuse them with the scheme separator
+Also critical: forward slashes within path segments that are not supposed to separate path segments also need to be percent-encoded
+The latter holds for relative and absolute URLs
+</pre>
+<p>Mike: </p>
+<pre>
+URLs must be percent encoded in the request, including in a multipart batch request
+URLs represented as string within a JSON payload, including JSON batch, do not need url encoding.  
+ 
+However, that means that relative URLs used in these places MUST be safely encoded. Need to define what safely encoded means - 
+colons within the path must be encoded, (and forward-slashes used within data values) percent-encoded.  
+Question marks within path must be encoded, and hashes must be encoded.
+</pre>
+<p>Mike: </p>
+<pre>
+URLs must be fully percent encoded in the request, including in a multipart batch request
+ 
+URLs represented as string within a JSON payload, including JSON batch, must be safely encoded. 
+Need to define what safely encoded means - colons within the path must be encoded, (and forward-slashes used within data values) percent-encoded.  
+Question marks within path must be encoded, and hashes must be encoded.
+</pre>
+<p>Mike: Must colons within the querystring be encoded?</p>
+<p>Ralf: Mike to craft a proposal</p>
+
+<h4 id="5.1.7">5.1.7 <a href="https://issues.oasis-open.org/browse/ODATA-1258" rel="noopener noreferrer" target="_blank">ODATA-1258</a> - Should we allow arrays of primitive in term definitions?</h4>
+<p>Ralf: ODATA-1258 is OPEN</p>
+<p>Ralf: Add parameters to the list of places that don't allow collection of primitive</p>
+<p>Mike: Yes. Proposal: </p>
+<pre>
+Clarify that Collection(Edm.Primitive) cannot be used in properties, term definitions, parameters, or type definitions.
+</pre>
+<p><b>Mike</b>: I <b>move</b> to resolved ODATA-1258 as proposed. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1258 is RESOLVED with the modified proposal</p>
+
+
+<h3 id="5.2">5.2 Vocabularies: NEW or OPEN with concrete proposal</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1200" rel="noopener noreferrer" target="_blank">ODATA-1200</a> - ODATA-884 / Support sample values for types, parameters, request/response bodies</h4>
+<p>Not processed.</p>
+<p><b>Ralf</b>: I <b>move</b> to resolve ODATA-1194 and ODATA-1200 as proposed and merge <a href="https://github.com/oasis-tcs/odata-vocabularies/pull/16" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/pull/16</a>. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1194 and ODATA-1200 are RESOLVED as proposed</p>
+<p><b>Ralf</b>: I <b>move</b> to close ODATA-1194 and ODATA-1200 as applied in the pull request. <b>Mike</b> seconds.</p>
+<p>Ralf: ODATA-1194 and ODATA-1200 are CLOSED as applied</p>
+
+<h4 id="5.2.2">5.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1194" rel="noopener noreferrer" target="_blank">ODATA-1194</a> - Add term Core.Example to allow including annotation examples in term definitions</h4>
+<pre>
+https://github.com/oasis-tcs/odata-vocabularies/pull/16
+</pre>
+<p>Cf. section <a href="#5.2.1">5.2.1</a></p>
+
+<h2 id="6">6. Next meetings</h2>
+<pre>
+Thursday December 06, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday December 13, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday December 20, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday January 17, 2019 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+<p>Mike: figure out during December meetings whether to have meetings on January 03 and 10 - Mike would moderate</p>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
