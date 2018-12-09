@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #239 Thursday December 06, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='5bb67e5f824b09c8a849fc8776a54cc070e814c398f9a9cfbcb81439379daf636251b548b645a463052de1fd0050a3e64c9bf1d3538ba2d4af39b039ee041de3' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #239 Thursday December 06, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-12-06 0800-1000 PST
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46285">normative attendance sheet for this meeting (event_id=46285)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf:</p>
+<pre>
+Want to discuss a problem with https://issues.oasis-open.org/browse/ODATA-1221
+After 5.b, before 5.c
+</pre>
+<p>Ralf: Agenda is approved with these changes</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from November 29 2018 Meeting #238</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64352/odata-meeting-238_on-20181129-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64352/odata-meeting-238_on-20181129-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<p>No Updates</p>
+
+<h3 id="4.1">4.1 Action items due</h3>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Ralf: </p>
+<pre>
+Move #0037 to 2019-03-28
+#0037: Chet Ensign suggested a change to the registration document, Mark provided a new version
+Chet to send the updated document to IANA
+</pre>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p><a href="https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx</a></p>
+<p>Nothing noted</p>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1255" rel="noopener noreferrer" target="_blank">ODATA-1255</a> - Correct usage of $count</h4>
+<pre>
+1.https://github.com/oasis-tcs/odata-abnf/pull/12
+</pre> 
+<p>George: </p>
+<pre>
+For Binary Encoded JSON (BEJ).  This referenced document is a published work in progress spec from DMTF.  
+It is not final, so could be influenced.  Binary Encoded Json (BEJ) is defined in Clause 8.  
+See: https://www.dmtf.org/sites/default/files/standards/documents/DSP0218_0.8.0a.pdf.  
+The context here is Redfish Device Enablement (i.e. very small footprint devices.)
+</pre> 
+<p>Ralf: </p>
+<pre>
+Example in testcase in line 427:
+&lt;Input>$apply=groupby((Name),aggregate(Sales($count as SalesCount),Sales(Amount with sum as Total)))&lt;/Input>
+</pre>
+<p>Ralf: Hubert wants to forbid this</p>
+<p><b>Hubert</b>: I <b>move</b> to reopen ODATA-1255. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1255 is OPEN again</p>
+<p>Ralf:</p>
+<pre>
+Two options
+- forbid $count as a shortcut for "1 with sum"
+- restrict $count as a shortcut for "1 with sum" to the top level of aggregate()
+Side-discussion on $it: not yet defined within $apply, Mike and Hubert hope it will not mean the input collection
+Sales?$apply=groupby((Product/Name),aggregate($count as SalesCount,Amount with sum as Total))
+$count is NOT a synonym for "1 with sum" because $count is 0 for the empty input set, whereas "1 with sum" is null
+Product(42)/Sales?$apply=aggregate($count as Count)
+Product(42)/Sales?$apply=aggregate($it/$count as Count)
+</pre>
+<p>George: The values of $count should range from 0 to n.</p>
+<p>George: Never null.</p>
+<p>Ralf:</p>
+<pre>
+I propose we use option 2
+- restrict $count as a shortcut for "1 with sum" to the top level of aggregate()
+No, wrong
+- restrict $count to the top level of aggregate() with the meaning of "put the number of input records into the result record and name it ..."
+Note: it is NOT "1 with sum"
+$apply=groupby((Name),aggregate(Sales($count as SalesCount),Sales(Amount with sum as Total)))
+This will not be allowed any more
+Make sure that $apply=groupby((Name),aggregate($count as SalesCount,Sales(Amount with sum as Total))) still is allowed
+Make sure that $apply=groupby((Name),aggregate($count as ProductCount,Sales(Amount with sum as Total))) still is allowed
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to resolve ODATA-1255 as per the amended proposal. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1255 is RESOLVED with modified proposal</p>
+
+ 
+
+
+<h3 id="5.2">5.2 Data Aggregation</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1244" rel="noopener noreferrer" target="_blank">ODATA-1244</a> - Extend compute to work with aggregated values calculated from the input set</h4>
+
+<p>Ralf: Issue title changed to: Add a function to determine aggregated values within common expressions</p>
+<p>Ralf: Rule </p>
+<pre>
+  pathPrefix primitiveProperty aggregateWith [ aggregateFrom ] asAlias
+was introduced in https://issues.oasis-open.org/browse/ODATA-1206
+</pre>
+<p>MIke: I believe this would *NOT* be supported: </p>
+<pre>
+$filter=Products/any(phttp://webconf.soaphub.org/conf/images/tongue.gif/Sales gt aggregate(Sales with average))
+</pre>
+<p>Hubert: aggregate() function would be allowed in /$filter(...) path segment if supported in filter _expression_</p>
+<p>Mike: We should discuss this...</p>
+
+<h2 id="6">6. Next meetings</h2>
+<pre>
+Thursday December 13, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday December 20, 2018 during 8-10 am PST (17:00-19:00 CET)
+SKIP this meeting: Thursday January 03, 2019 during 8-10 am PST (17:00-19:00 CET) – moderated by Mike Pizzo
+Thursday January 10, 2019 during 8-10 am PST (17:00-19:00 CET) – moderated by Mike Pizzo
+Thursday January 17, 2019 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+<p>Ralf: Mike not able to moderate January 03 and Hubert cannot attend on January 03</p>
+<p>Ralf: So skip this one</p>
+
+ 
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
