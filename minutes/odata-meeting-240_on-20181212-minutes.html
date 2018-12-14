@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #240 Thursday December 13, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='c0b5f0de7e9328d045ab7c9de023c3723e0470b06f9e3d61a85def3a28188c5db37562e411fe2a6854275a3a9413b515da551b248b89f91018304b35616b0ffa' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #240 Thursday December 13, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-12-13 0800-1000 PST
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Hubert Heijkers (IBM)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Michael Pizzo (Microsoft) a.k.a. Mike
+    Ralf Handl (SAP SE)
+    Ramesh Reddy (Red Hat)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46286">normative attendance sheet for this meeting (event_id=46286)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf:</p>
+<pre>
+shortly discuss ODATA-1177 - Add "JSON properties" to OData
+After 5.c Data Aggregation
+</pre>
+<p>Ralf: Agenda is approved with this change</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from December 06 2018 Meeting #239</h3>
+<p>URL = <a href="https://www.oasis-open.org/committees/download.php/64392/odata-meeting-239_on-20181206-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64392/odata-meeting-239_on-20181206-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+<p>No Updates</p>
+
+<h3 id="4.1">4.1 Action items due</h3>
+
+<h3 id="4.2">4.2 Action items upcoming</h3>
+<h4 id="4.2.1">4.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="4.3">4.3 Action items pending</h3>
+<h4 id="4.3.1">4.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p><a href="https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64238/IANA_Header_Registration.docx</a></p>
+<p>Ralf:</p>
+<pre>
+Feedback on preferences
+
+My feedback is similar to the discussions that have occurred around the message headers your'e registering; 
+the names you've chosen are very general, and the protocol you're defining is very specific. Why are these being renamed?
+
+No Title
+
+Looking at them I think of general interest and independent of OData are
+
+* callback as an add-on to respond-async can be used with any payload format – respond-async defined in - https://tools.ietf.org/html/rfc7240 - author is James Snell  
+* maxpagesize as an add-on to the "next" link relation, see https://www.iana.org/assignments/link-relations/link-relations.xhtml.  
+* Can be used in Atom with &lt;link rel="next" ... /> as we do it in the OData Atom format  
+* Can be used with a link header with this relation, see https://tools.ietf.org/html/rfc5988 - author is Mark Nottingham 
+* omit-values – interesting for other JSON or “name-value pair” formats  
+* track-changes – can be used with other payload formats that allow representing “diffs”, e.g. JSON PATCH - https://tools.ietf.org/html/rfc6902 - author is Mark Nottingham 
+
+The remaining ones are less obvious:
+
+* allow-entityreferences – needs a concept and representation of “references” to be useful  
+* continue-on-error – needs a “batch” or “bulk” format  
+* include-annotations – needs annotations 
+
+It would be great to discuss this on the mailing list and get feedback from the experts:
+
+* Do they agree to the general usefulness of the first four where we see reuse in combination with existing HTTP features?  
+* Do they see reuse for the remaining three were we are (or at least I am) not aware of existing concepts other than in OData? 
+
+Mark will reply to the mailing list
+</pre>
+
+<p>Mike:</p>
+<pre>
+Suggest for last bullet, something along the lines of 
+"Do they see common use cases for the remaining three that may not be as generally applicable?"
+</pre>
+
+<h2 id="5">5. Issues</h2>
+
+<h3 id="5.1">5.1 APPLIED</h3>
+
+<h4 id="5.1.1">5.1.1 <a href="https://github.com/oasis-tcs/odata-vocabularies/issues/32" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-vocabularies/issues/32</a> - public comment on Core.EntityExampleValue</h4>
+
+<pre>
+1. https://github.com/oasis-tcs/odata-vocabularies/pull/33 
+</pre>
+ <p><b>Ralf</b>: I <b>move</b> to resolve https://github.com/oasis-tcs/odata-vocabularies/issues/32 as proposed in https://github.com/oasis-tcs/odata-vocabularies/pull/33. <b>Mike</b> seconds.</p> 
+<p>Ralf: Motion passes</p>
+
+<h4 id="5.1.2">5.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1255" rel="noopener noreferrer" target="_blank">ODATA-1255</a> - Correct usage of $count</h4>
+<pre>
+1. https://github.com/oasis-tcs/odata-abnf/pull/12 
+</pre>
+
+<p>Ralf:</p>
+<pre>
+Discussion was about $apply=groupby((Name),aggregate(Sales($count as SalesCount),Sales(Amount with sum as Total)))
+</pre>
+<p><b>Hubert</b>: I <b>move</b> to merge PR https://github.com/oasis-tcs/odata-abnf/pull/12 as proposed. <b>Mike</b> seconds.</p>
+<p>Ralf: Motion passes</p>
+
+<h4 id="5.1.3">5.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1221" rel="noopener noreferrer" target="_blank">ODATA-1221</a> - Apply, as much as possible, our JSON Format to our annotations as well</h4>
+<pre>
+1. https://github.com/oasis-tcs/odata-csdl-schemas/pull/6   
+2. https://github.com/oasis-tcs/odata-vocabularies/pull/34 
+</pre>
+ 
+<p>Hubert: likes the proposal</p>
+<p>Mike: has concerns about allowing both notations:</p>
+<pre>
+I am concerned with the client complexity of having an enum value that may appear in two different ways.
+I would prefer to say, for example, that enum values are always expanded.
+
+Hubert's intention for the simplification was to get rid of the wrapper or enum values
+
+"$Eq": [
+    {
+      "$Path": "FirstName"
+    },
+    "John"
+    }
+]
+
+{
+  "$Cast": {
+    "$Path": "Average"
+  },
+  "$Type": "Edm.Decimal"
+}
+
+"@True.Or.False": {
+  "$Eq": [
+    {
+      "$Cast@type": "#ODATA1221.Color",
+      "value": "Taupe"
+    },
+    {
+      "@type": "#ODATA1221.Color",
+      "value": "GreyBrown"
+    }
+  ]
+}
+
+"@True.Or.False": {
+  "$Eq": [
+    {
+      "$Cast": "Taupe",
+      "value": "ODATA1221.Color"
+    },
+    {
+      "$Cast": "GreyBrown ",
+      "value": "ODATA1221.Color"
+    }
+  ]
+}
+
+"@True.Or.False": {
+  "$Eq": [
+    {
+      "$Cast": "Taupe",
+      "$Type": "ODATA1221.Color"
+    },
+    {
+      "$Cast": "GreyBrown ",
+      "$Type": "ODATA1221.Color"
+    }
+  ]
+}  
+</pre>
+
+<p>Mike:</p>
+<pre>
+I would rather not have a cast that is required based on format.
+The "Compact JSON" work-in-progress uses the same {@type:..,value:...} object wrapper
+Add note to issue that this already can be resolved via the $Cast construct
+</pre>
+
+<h3 id="5.2">5.2 V4.01</h3>
+
+<h4 id="5.2.1">5.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1265" rel="noopener noreferrer" target="_blank">ODATA-1265</a> - Clarify property paths used in a lambda predicate expression</h4>
+<p>Mike:</p>
+<pre>
+Current text implies that you can do:
+http://host/service/Oders?$filter=Items/any(d:d/Quantity gt MaxQuantity)
+
+Where MaxQuantity is a property of the order.
+
+Which would be the same as: 
+http://host/service/Oders?$filter=Items/any(d:d/Quantity gt $it/MaxQuantity)
+
+But, if the filter was nested within an expand, then the unqualified would be 
+"scoped" to the expanded item, while $it always applies to the root.
+
+Orders?$expand=Items($filter=AvailableDiscounts/any(d:D/Amount gt ItemAmount)
+
+Where ItemAmount would be defined on an item.
+</pre>
+<p>Ralf: Gerald to craft a proposal for additional clarifying text and an example</p>
+<p>Ralf: ODATA-1265 is OPEN</p>
+
+<h3 id="5.3">5.3 Data Aggregation</h3>
+
+<h4 id="5.3.1">5.3.1 <a href="https://issues.oasis-open.org/browse/ODATA-1244" rel="noopener noreferrer" target="_blank">ODATA-1244</a> - Add a function to determine aggregated values within common expressions</h4>
+<p>Mike: </p>
+<pre>
+Could I do: $filter=Products/any(p: p/aggregate(p/Sales with average) gt 10)
+Could I do: $filter=Products/any(p: p/aggregate(Amount with average) gt 10)
+</pre>
+<p>Ralf:</p>
+<pre>
+We saved this conversation. 
+You'll see it soon in the Conversations tab in Skype for Business and in the Conversation History folder in Outlook.
+
+Gerald has the challenge to write up what we discussed
+</pre>
+
+<h2 id="6">6. Next meetings</h2>
+<pre>
+Thursday December 20, 2018 during 8-10 am PST (17:00-19:00 CET)
+Thursday January 10, 2019 during 8-10 am PST (17:00-19:00 CET) – moderated by Mike Pizzo
+Thursday January 17, 2019 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+
+<h2 id="7">7. AOB and wrap up</h2>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
