@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>OData TC meeting #241 Thursday December 20, 2018</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+body{-webkit-font-smoothing:antialiased;font-family:Cambria,Arial,Verdana,sans-serif;margin:0} body {margin-left:2%}
+body,p,td,div{color:#111;font-family:"Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;/*word-wrap:break-word*/}
+h1,h2,h3,h4,h5,h6{line-height:1.5em}
+a{-webkit-transition:color .2s ease-in-out;color:#0d6ea1;text-decoration:none}
+a:hover{color:#3593d9}.footnote{color:#0d6ea1;font-size:.8em;vertical-align:super}dd{margin-bottom:1em}
+li>p:first-child{margin:0}ul ul,ul ol{margin-bottom:.4em}.poetry
+pre{display:block;font-family:Georgia,Garamond,serif!important;font-size:110%!important;font-style:italic;line-height:1.6em;margin-left:1em}
+.poetry pre code{font-family:Georgia,Garamond,serif!important}
+sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;position:relative;vertical-align:super}sub{vertical-align:sub;top:-1px}
+p,h5{font-size:1.1429em;line-height:1.3125em;margin:1.3125em 0}dt,th{font-weight:700}p{margin:0.7ex 2.0em}pre{margin-left:4em;}
+p.note{font-size:75%}
+.code-like{font-family:monospace;font-size:120%!important}
+@media print{body{overflow:auto}
+#wrapper{background:#fff;color:#303030;font-size:85%;padding:10px;position:relative;text-indent:0}}
+@media screen{/*::selection{background:rgba(157,193,200,.5)}*/.inverted{background:#333}
+.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted pre,.inverted code,.inverted th{color:#eee!important}
+.inverted a{color:#fff;text-decoration:underline}#wrapper{padding:20px}.inverted #wrapper{background:#333}}
+</style>
+<!-- # grep -v excluding_those_lines __file__ |shasum -a 512 -->
+<!-- sha512_excluding_those_lines='0bcea9a2ec98c0b11484da4a8f70836fdb9c8dc4d260105692bec5ce6c83cf16fd184d8656ae277bdbf3439869bc4b6bda62706086771894fe0ab495ebbffb22' -->
+</head>
+<body class="normal">
+  <div id="wrapper">
+<h1>OData TC meeting #241 Thursday December 20, 2018</h1>
+<p>Acting chair: Ralf</p>
+<pre>Chat transcript from room: odatatc
+2018-12-20 0800-1000 PST
+</pre>
+<h2 id="1">1. Roll call</h2>
+
+<h3 id="1.1">1.1 Members present</h3>
+<pre>
+    George Ericson (Dell)
+    Gerald Krause (SAP SE)
+    Mark Biamonte (Progress Software)
+    Matthew Borges (SAP SE) a.k.a. Matt
+    Ralf Handl (SAP SE)
+    Stefan Hagen (Individual)
+    Ted Jones (Red Hat)
+</pre>
+
+<p>Quorum achieved. Details cf. <a href="https://www.oasis-open.org/apps/org/workgroup/odata/event.php?event_id=46287">normative attendance sheet for this meeting (event_id=46287)</a>.</p>
+
+<p>Notes taken by all and subsequently edited for readability by Stefan.</p>
+
+<h2 id="2">2. Approve agenda</h2>
+<p>Ralf: Agenda approved unchanged as published</p>
+
+<h2 id="3">3. Approve minutes from previous meeting(s)</h2>
+<h3 id="3.1">3.1 Minutes from December 13 2018 Meeting #240</h3>
+<p>URL = <a href="hhttps://www.oasis-open.org/committees/download.php/64435/odata-meeting-240_on-20181212-minutes.html" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/committees/download.php/64435/odata-meeting-240_on-20181212-minutes.html</a></p>
+<p>Minutes are approved unchanged as published.</p>
+
+<h2 id="4">4. How to proceed with minutes?</h2>
+<p>Stefan Hagen unfortunately will resign as TC Secretary</p>
+<p>Volunteers for TC Secretary?</p>
+<pre>
+i.Benefits: permanent voting rights, prominently named on TC home page
+ii.Tasks: minutes keeper
+</pre>
+<p>Ralf: George volunteers to be secretary</p>
+<p><b>Ralf</b>: I <b>move</b> to approve George Ericson as new secretary. <b>Matt</b> seconds.</p>
+<p>Ralf: No objection, motion passes</p>
+<p>Ralf: @George: congratulations! And a lot of thanks!</p>
+
+<h2 id="5">5. Review action items [<a href="https://www.oasis-open.org/apps/org/workgroup/odata/members/action_items.php" rel="noopener noreferrer" target="_blank">Link to Action item list</a>]</h2>
+
+<h3 id="5.1">5.1 Action items due</h3>
+<p>Nothing noted</p>
+
+<h3 id="5.2">5.2 Action items upcoming</h3>
+<h4 id="5.2.1">5.2.1 #0037 Concept for Google Protocol Buffers as a data format  Hubert Heijkers  2018-09-27</h4>
+<p>Nothing noted</p>
+
+<h3 id="5.3">5.3 Action items pending</h3>
+<h4 id="5.3.1">5.3.1 #0036 Register the OData- headers and preferences with IANA  Mark Biamonte  2018-07-26</h4>
+<p>Ralf: Mark Nottingham responded to our preference submission:</p>
+<pre>
+Hi Chet and Mark,
+ 
+I agree that some of these are potentially generic. See specific comments below.
+ 
+Generally, we like to see extensions that are generic being documented in a way that isn't 
+specific to one application. For example, WebDAV's previous definitions of HTTP methods and 
+status codes is now considered bad practice; if they were done today, we'd make sure to define 
+them in their own document.
+ 
+Note that's not a formal policy for HTTP preferences (AFAIK; ultimately it's up to the experts); 
+just a preference that's been expressed and accepted in the community for other extension points 
+that seems pretty applicable here. Experience has shown that people who aren't intimately familiar 
+with the context will assume that those extensions are limited to that application.
+ 
+Would there be a willingness in your community to spin some of these extensions into a separate, 
+non-ODATA-specific document? Something else from OASIS would be fine, it doesn't need to be an RFC. 
+I imagine that ODATA might still have something to say about their specific use in that protocol 
+(which might resolve the question below).
+ 
+Cheers,
+ 
+ 
+> On 19 Dec 2018, at 8:18 am, Chet Ensign &lt;chet.ensign@oasis-open.org> wrote:
+> 
+> Hi Mark,
+> 
+> Our thinking is that a number of the preferences may be of general use and are not specific to OData.  
+> Looking at each of the preferences the ones we feel are of general interest and independent of OData are
+> 
+>          callback as an add-on to respond-async can be used with any payload format  respond-async defined in - 
+>              https://tools.ietf.org/html/rfc7240 - author is James Snell  
+> 
+>          maxpagesize as an add-on to the "next" link relation, see https://www.iana.org/assignments/link-relations/link-relations.xhtml.  
+> 
+>          Can be used in Atom with &lt;link rel="next" ... /> as we do it in the OData Atom format  
+> 
+>          Can be used with a link header with this relation, see https://tools.ietf.org/html/rfc5988 - author is Mark Nottingham 
+> 
+>          omit-values  interesting for other JSON or name-value pair formats  
+> 
+>          track-changes  can be used with other payload formats that allow representing diffs, e.g. JSON PATCH - 
+>              https://tools.ietf.org/html/rfc6902 - author is Mark Nottingham 
+ 
+I think I agree that these are potentially generic. However, their descriptions mention ODATA-specific concepts; e.g., 
+"delta links" and ODATA capabilities. Could you factor those out into more generic things, omit them, or move them to 
+ODATA-specific text elsewhere?
+ 
+ 
+> The remaining three are less obvious to us as to whether they would be useful in other cases
+> 
+>          allow-entityreferences  needs a concept and representation of references to be useful  
+> 
+>          continue-on-error  needs a batch or bulk format  
+> 
+>          include-annotations  needs annotations 
+> 
+> Do you or other experts know of existing specs that utilize the concept of references, batch or bulk operations or annotations?  
+> If so could any of these remaining three be useful to those specs?
+ 
+I think I agree that these are less likely to be useful generic. I'd encourage you to continue using the odata.* names.
+ 
+Cheers,
+ 
+--
+Mark Nottingham   https://www.mnot.net/
+</pre>
+
+<h2 id="6">6. Issues</h2>
+
+<h3 id="6.1">6.1 V4.01</h3>
+
+<h4 id="6.1.1">6.1.1 <a href="https://issues.oasis-open.org/browse/ODATA-1177" rel="noopener noreferrer" target="_blank">ODATA-1177</a> - Add "JSON properties" to OData</h4>
+<p>Ralf: Description</p>
+<pre>
+Allow defining "JSON properties" in OData models, i.e. properties whose value is well-formed JSON.
+ 
+Requirements:
+ 
+JSON property values are represented "inline" in JSON responses, i.e. "JSONproperty": &lt;well-formed JSON data>
+Common expressions (e.g. in $filter) can address parts of JSON data
+JSON properties can specify a JSON Schema that describes/restricts their data values
+This would finally resolve/replace the long-planned OData Extension for JSON Data.
+</pre>
+<p>George: </p>
+<pre>
+the type should specify the value range and behaviors
+need not be specific to JSON, JSON could be just one of the possible mappings, with e.g. XML being another mapping
+</pre>
+<p>Ralf: </p>
+<pre>
+Sort of what Edm.Untyped is, but without the restriction on "property names"
+</pre>
+<p>George:  </p>
+<pre>
+fundamentally we want a type system that covers all use cases
+</pre>
+<p>Mark:  </p>
+<pre>
+in the past we had an XML format in addition to JSON, and non-JSON formats would have to define how to render "JSON property"
+</pre>
+<p>George:  </p>
+<pre>
+identify type by its value restrictions, not by an existing language binding, here "JSON"
+</pre>
+<p>Mark:  </p>
+<pre>
+is it a new OData type, or is it just Edm.String with certain value restrictions and a special representation in the JSON Format
+</pre>
+<p>George:  </p>
+<pre>
+tend to make it part of the type system
+</pre>
+<p>Ralf: ODATA-1177 is OPEN</p>
+<p>George: </p>
+<pre>
+what about compatibility?
+</pre>
+<p>Ralf: </p>
+<pre>
+Could say: it is Edm.String and a JSON string in V4 responses, and native embedded JSON in a V4.01 response
+</pre>
+<p>Mark: </p>
+<pre>
+leaning towards a type
+</pre>
+<p>George: </p>
+<pre>
+also leaning towards a type
+use Edm.JSONString or something similar
+</pre>
+
+<h4 id="6.1.2">6.1.2 <a href="https://issues.oasis-open.org/browse/ODATA-1265" rel="noopener noreferrer" target="_blank">ODATA-1265</a> - Clarify property paths used in a lambda predicate _expression_</h4>
+<p>Matt: define what "scope" is</p>
+<p>Ralf: Have two examples, one with a direct $filter not nested within $expand</p>
+<p>Gerald: AI for Gerald to update proposal of ODATA-1265</p>
+ 
+
+<p>Ralf: New in V4.01: <a href="https://www.oasis-open.org/apps/org/workgroup/odata/download.php/64157/new-in-odata-v4.01-wd03-2018-10-26.docx" rel="noopener noreferrer" target="_blank">https://www.oasis-open.org/apps/org/workgroup/odata/download.php/64157/new-in-odata-v4.01-wd03-2018-10-26.docx</a></p>
+<p>George: Placeholder request to add presentations that introduce OData functionality.</p>
+
+<h4 id="6.1.3">6.1.3 <a href="https://issues.oasis-open.org/browse/ODATA-1257" rel="noopener noreferrer" target="_blank">ODATA-1257</a> - Do URLs within a Batch Request need to be URL Encoded?</h4>
+<p>Ralf: Proposal:</p>
+<pre>
+URLs must be fully percent encoded in the request, including in a multipart batch request
+ 
+URLs represented as string within a JSON payload, including JSON batch, must be safely encoded. 
+Need to define what safely encoded means - colons within the path must be encoded, (and forward-slashes used within data values) percent-encoded.
+Question marks within path must be encoded, and hashes must be encoded.
+ 
+Question: must colons in query string be percent-encoded?
+</pre>
+<p>Ralf: Mark will answer this question</p>
+
+<h4 id="6.1.4">6.1.4 <a href="https://issues.oasis-open.org/browse/ODATA-1249" rel="noopener noreferrer" target="_blank">ODATA-1249</a> - edm.xsd: ActionImport and IncludeInServiceDocument</h4>
+<p>Ralf: Description</p>
+<pre>
+The edm.xsd erroneously allows specifying the IncludeInServiceDocument attribute for the edm:ActionImport
+</pre>
+<p>Ralf: Proposal:</p>
+<pre>
+edm.xsd: restrict IncludeInServiceDocument to edm:FunctionImport as defined in the prose specification
+</pre>
+<p>Ralf: ODATA-1249 is OPEN</p>
+<p><b>George</b>: <b>Move</b> to to resolve ODATA-1249. <b>Matt</b> seconds.</p>
+<p>Ralf: ODATA-1249 is RESOLVED as proposed</p>
+<p><b>Ralf</b>: I <b>move</b> to close ODATA-1249 as applied and merge <a href="https://github.com/oasis-tcs/odata-csdl-schemas/pull/5" rel="noopener noreferrer" target="_blank">https://github.com/oasis-tcs/odata-csdl-schemas/pull/5</a>. <b>Mark</b> sceonds.</p>
+<p>Ralf: ODATA-1249 is CLOSED as applied</p>
+
+<h4 id="6.1.5">6.1.5 <a href="https://issues.oasis-open.org/browse/ODATA-1248" rel="noopener noreferrer" target="_blank">ODATA-1248</a> - csdl.schema.json: add descriptions to all schema elements</h4>
+<p>Ralf: ODATA-1248 is OPEN</p>
+<p><b>George</b>: I <b>move</b> to resolve OData-1248 as proposed. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1248 is RESOLVED as proposed</p>
+<p><b>George</b>: I <b>move</b> to close ODATA-1248 as applied. <b>Mark</b> seconds.</p>
+<p>Ralf: ODATA-1248 is CLOSED as applied</p>
+
+<h4 id="6.1.6">6.1.6 <a href="https://issues.oasis-open.org/browse/ODATA-1245" rel="noopener noreferrer" target="_blank">ODATA-1245</a> - Extract _expression_ syntax into own sub-section next to $filter</h4>
+<p>Ralf: ODATA-1245 is OPEN</p>
+<p>Ralf: Ralf to prepare a document with this change applied</p>
+<p><b>Mark</b>: I <b>move</b> to have Common Expressions broken out into a separate section as described in <a href="https://issues.oasis-open.org/browse/ODATA-1245" rel="noopener noreferrer" target="_blank">ODATA-1245</a>. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1245 is RESOLVED as proposed</p>
+
+<h3 id="6.2">6.2 Data Aggregation</h3>
+
+<h4 id="6.2.1">6.2.1 <a href="https://issues.oasis-open.org/browse/ODATA-1072" rel="noopener noreferrer" target="_blank">ODATA-1072</a> - Annotation to describe supported aggregation methods</h4>
+<p>Ralf:</p>
+<pre>
+1.Structured term AggregationConstraints as currently proposed introduces ambiguity on how to express no constraints on aggregation methods
+2.New proposal: split into separate terms for each aspect, no annotation means no constraint for this aspect
+</pre>
+<p>Ralf: ODATA-1072 is OPEN</p>
+<p><b>Gerald</b>: I <b>move</b> to resolve ODATA-1072 as proposed. <b>George</b> seconds.</p>
+<p>Ralf: ODATA-1072 is RESOLVED with the new proposal</p>
+
+<h4 id="6.2.2">6.2.2 <a href="https://issues.oasis-open.org/browse/ODATA-1244" rel="noopener noreferrer" target="_blank">ODATA-1244</a> - Add a function to determine aggregated values within common expressions</h4>
+<p>Nothing noted</p>
+
+<h2 id="7">7. Next meetings</h2>
+<pre>
+a.Thursday January 10, 2019 during 8-10 am PST (17:00-19:00 CET)  moderator: Mike Pizzo  minutes keeper: George Ericson
+b.Thursday January 17, 2019 during 8-10 am PST (17:00-19:00 CET)
+c.Thursday January 21, 2019 during 8-10 am PST (17:00-19:00 CET)
+</pre>
+<p>George [Secretary]: Next meeting is Jan 10, 2019....</p>
+ 
+<h2 id="8">8. AOB and wrap up</h2>
+<p>Ralf: Merry Christmas and a Happy New Year!</p>
+<p>Meeting adjourned by chair.</p>
+</div>
+</body>
+</html>
